@@ -1,0 +1,12 @@
+{
+  "title": "Factorial divisor sums in residue classes",
+  "author": "twinheterodox",
+  "edition": "1 December 2026, revised after mathematical and exposition review",
+  "source": "paper/periodic-factorial-sums.tex",
+  "output": "output/pdf/periodic-factorial-sums.pdf",
+  "pages": 5,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "build": "Two pdfLaTeX passes via make. A clean build reproduced the reader PDF byte for byte.",
+  "verification": "make check runs both standard-library verification programs. Each reproduced the 72,030 degree-five cancellations.",
+  "python_tested": "3.14.4"
+}

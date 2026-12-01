@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,needspace}
+\usepackage[letterpaper,hmargin=1.04in,top=.82in,bottom=.84in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{17568A}
+\newcommand{\papertitle}{Factorial divisor sums in residue classes}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={twinheterodox},
+  pdftitle={\papertitle},pdfsubject={Linear independence of factorial divisor sums in arithmetic progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(E\) and \(O\) be the even and odd parts of \(\sum_{n\ge1}\sigma_5(n)/n!\),
+where \(\sigma_k(n)=\sum_{d\mid n}d^k\). Yu proved that \(E\) and \(O\)
+are each irrational \cite[Corollary~2]{yu-parity}. Tokengrinder's theorem
+gives the same conclusion for \(E+O\) and \(E-O\) \cite{tok}. We prove
+that \(E-rO\) is irrational for every rational \(r\). More generally, for
+every fixed integer \(k\ge0\) and modulus \(m\ge1\), the \(m\) sums of
+\(\sigma_k(n)/n!\) over the residue classes, together with \(1\), are
+linearly independent over \(\Q\).
+\end{abstract}
+
+\section{Can the even and odd parts cancel?}
+
+Let \(\sigma_k(n)=\sum_{d\mid n}d^k\), with \(d\) running over the positive
+divisors of \(n\). Consider the two numbers
+\[
+ E=\sum_{\substack{n\ge1\\ n\ {\rm even}}}\frac{\sigma_5(n)}{n!},
+ \qquad
+ O=\sum_{\substack{n\ge1\\ n\ {\rm odd}}}\frac{\sigma_5(n)}{n!}.
+\]
+Yu proved that \(E\) and \(O\) are each irrational \cite[Corollary~2]{yu-parity}.
+Tokengrinder proved that \(\sum_{n\ge1}\sigma_k(n)/(c^n n!)\) is irrational
+for every positive integer \(k\) and every nonzero integer \(c\)
+\cite[\texttt{FactorialWeights.lean}]{tok}. At \(k=5\), the choices
+\(c=1\) and \(c=-1\) give \(E+O\) and \(E-O\), respectively.
+Could \(E-2O\) nevertheless be rational? The numbers \(2\sqrt2\) and
+\(\sqrt2\) also have irrational sum and difference, yet the first is
+twice the second. We prove that \(uE+vO\) is irrational for every rational pair
+\((u,v)\ne(0,0)\).
+
+\begin{theorem}\label{thm:main}
+Fix integers \(k\ge0\) and \(m\ge1\). Put
+\[
+ S_{k,m}(a)=\sum_{\substack{n\ge1\\ n\equiv a\pmod m}}
+              \frac{\sigma_k(n)}{n!}\qquad (0\le a<m).
+\]
+Then \(1,S_{k,m}(0),\ldots,S_{k,m}(m-1)\) are linearly independent
+over \(\Q\). Equivalently, for every nonzero \(m\)-periodic rational
+weight \(w\), the sum \(F_k(w)=\sum_{n\ge1}w(n)\sigma_k(n)/n!\)
+is irrational.
+\end{theorem}
+
+Indeed, \(w(a)\) is the coefficient of class \(a\). Clearing denominators
+makes all weights integral. For \(E-2O\), take \(k=5\) and give even
+indices weight \(1\) and odd indices weight \(-2\).
+
+Erd\H{o}s asked about the unweighted sum \(\sum_{n\ge1}\sigma_k(n)/n!\)
+\cite[Problem~45]{erdos}. Schlage-Puchta \cite{sp} and Friedlander,
+Luca and Stoiciu \cite{fls} independently proved irrationality for
+\(k=3\), and Pratt treated \(k=4\) \cite{pratt}.
+Han\v{c}l and Tijdeman \cite[p.~384]{ht} attribute to Oppenheim
+\cite{opp} irrationality for arbitrary signs with coefficients
+\(\sigma_0(n)\) or \(\sigma_1(n)\). For \(k\ge5\), Yu covers each
+single class modulo \(m>k/3\) \cite{yu-class}. He also treats periodic
+weights with at most one nonzero entry in some block of \(k-h\)
+consecutive indices when \(h\ge2\) and \(k\ge Ch^2\) for an absolute
+\(C\) \cite[Theorem~1]{yu-sparse}. His independence theorem varies \(k\)
+in one class. At modulus two its range contains only \(k=5\)
+\cite[Theorem~1]{yu-degree}. Here \(k\) is fixed and all classes occur.
+
+Tokengrinder's finite differences allow an arbitrary weight at each
+depth in a factorial tail, common to all tails. His argument requires
+a nonzero weight at the last retained depth
+\cite[\texttt{WeightedTail.lean}]{tok}. Here the term \(h\) places after
+a starting index \(n\) has weight \(w(n+h)\), which also depends on \(n\).
+We put all starting indices in one residue class modulo \(m\). Every tail
+then sees the same weights in the same order, and we choose the class so
+that the last retained weight is nonzero.
+
+If the series were rational, the resulting combination of scaled tails
+would be an integer tending to zero, so it would eventually vanish.
+After rescaling, the remaining sum would have mean zero on every
+subprogression. Following Tokengrinder \cite[\S\S6--7]{tok}, we choose
+two subprogressions on which exactly one shifted term has different
+means. That term carries the nonzero weight we chose.
+
+\section{What rationality makes integral}\label{sec:tails}
+
+Write \(M=\max_n|w(n)|\) and define the factorial-scaled tail
+\[
+ T(n)=n!\sum_{h\ge1}\frac{w(n+h)\sigma_k(n+h)}{(n+h)!}.
+\]
+If \(F_k(w)=u/v\), then \(T(n)\) is an integer for \(n\ge v\), since
+\(n!F_k(w)\) and each of the first \(n\) scaled summands are integers.
+This use of factorial tails occurs, for example, in \cite[p.~456]{sp}.
+Throughout, \(\sigma_k(x)\le 2x^{k+1/2}\), since the divisors of \(x\)
+come in pairs about \(\sqrt{x}\). In particular all our series converge
+absolutely.
+
+The case \(k=0\) is already covered by Oppenheim's criterion, as stated
+in \cite[Lemma~2.2]{ht}. For a direct proof, the first term of the
+tail is \(O(Mn^{-1/2})\) and the ratios of successive majorants
+\(2M(n+h)^{1/2}n!/(n+h)!\) are at most \(1/2\) for large \(n\).
+Hence \(T(n)\to0\), and rationality gives \(T(n)=0\) for all sufficiently large \(n\).
+Subtracting successive tails in
+\((n+1)T(n)=w(n+1)\sigma_0(n+1)+T(n+1)\) shows that \(w\) vanishes
+eventually. A nonzero periodic weight cannot do so. In the rest of
+the proof let \(k\ge1\).
+
+We expand the first \(k+1\) terms of the tail with an error \(o(1/n)\),
+since we shall later multiply the error by a quantity proportional to \(n\).
+For \(0\le j\le i\le k\), let \(c_{ij}\) be the coefficient of
+\(z^{i-j}\) in \(\prod_{h=1}^{j}(1-hz)^{-1}\), with the empty
+product equal to \(1\). In particular \(c_{jj}=1\). For \(x=n+j+1\),
+expansion in \(1/x\) gives
+\[
+ \frac{n!}{(n+j+1)!}
+  =\frac{1}{x(x-1)\cdots(x-j)}
+  =\sum_{i=j}^{k}\frac{c_{ij}}{x^{i+1}}+O_k(x^{-k-2}).
+\]
+Consequently
+\begin{equation}\label{eq:expansion}
+ T(n)=\sum_{j=0}^k w(n+j+1)
+        \sum_{i=j}^k c_{ij}\,
+        \frac{\sigma_k(n+j+1)}{(n+j+1)^{i+1}}
+        +O_k(Mn^{-3/2}).
+\end{equation}
+Indeed, multiplying each displayed remainder by \(M\sigma_k(x)\)
+costs \(O_k(Mn^{-3/2})\). The first omitted summand at \(h=k+2\)
+has the same bound. For all larger \(h\) the ratio of successive
+majorants \(2M(n+h)^{k+1/2}n!/(n+h)!\) is at most
+\(2^{k+1/2}/(n+h+1)\), hence at most \(1/2\) for large \(n\).
+The argument applies to every choice of signs.
+
+The divisor \(x\) itself gives
+\(\sigma_k(x)/x^{i+1}\ge x^{k-i-1}\ge1\) for \(i<k\).
+At \(i=k\) the divisor bound above gives
+\(\sigma_k(x)/x^{k+1}\le 2/\sqrt{x}\).
+Once all orders \(i<k\) cancel in a fixed integer combination of tails,
+what remains tends to zero as the starting indices grow. If the series
+is rational, the combination is eventually an integer and hence zero.
+
+\Needspace{8\baselineskip}
+\section{Making the weights agree}\label{sec:grid}
+
+For \(k=5\), the first term of a tail with \(w(n+1)\ne0\) already has
+magnitude at least \((n+1)^4\). To obtain a small integer we shall
+combine \eqref{eq:expansion} at several starting points \(n_e\).
+For each \(n_e\) we choose a multiplier \(p_e\) and write the rescaled
+argument as \(p_e(n_e+j+1)=N+s_{e,j}\), where \(N\) runs along an
+arithmetic progression. At depth \(j<k\), varying one coordinate of
+\(e\) keeps this product fixed. For \(i<k\) the remaining factor
+\(p_e^{i+1}\) is a polynomial of degree at most \(k\) in that
+coordinate, so its finite difference of order \(k+1\) vanishes.
+
+For \(k=1\) and period \(3\), take \(n_p=(N-t)/p\) for
+\((p,t)=(13,0),(19,6),(25,12)\). Prescribe \(N\equiv t\pmod {p^2}\)
+for each pair. All three starting points are congruent to \(N\) modulo \(3\).
+At depth \(j=0\) one has \(p(n_p+1)=N+13\) and \((p,n_p+1)=1\).
+Multiplying each tail by \(\sigma_1(p)\) makes its first divisor sum
+equal to \(\sigma_1(N+13)\) by multiplicativity. Form the combination
+\(14T(n_{13})-40T(n_{19})+31T(n_{25})\), using coefficients \(1,-2,1\)
+times \(\sigma_1(p)\). The lower order disappears because its common
+factor \(w(N+1)\sigma_1(N+13)/(N+13)\) is multiplied by
+\(13-2\cdot19+25=0\).
+At \(j=1\) the shifts \(2p-t\) are \(26,32,38\), each occurring once.
+We choose the smallest, \(26\), and prescribe \(N\bmod 3\) so its weight
+\(w(N+2)\) is nonzero.
+In the example, each step adds \(6\) to both \(p\) and \(t\), keeping
+\(p-t\) fixed. At each early depth \(j\) the shift is \((j+1)p-t\), so
+we give that depth its own coordinate along which \(t\) increases by
+\(j+1\) times the increase in \(p\).
+
+Choose an integer \(r\) with \(w(r+k+1)\ne0\).
+Let \(e=(e_0,\ldots,e_{k-1})\) run over \(\{0,\ldots,k+1\}^k\),
+with coordinate \(e_a\) assigned to depth \(a\).
+Set \(b=k+2\), \(F=b^k-1\), and put
+\[
+ I_e=\sum_{a=0}^{k-1}e_a b^a,\qquad
+ J_e=\sum_{a=0}^{k-1}(a+1)e_a b^a,\qquad
+ D=mF!,\qquad B=1+kDF .
+\]
+Set \(p_e=B+DI_e\) and \(t_e=DJ_e\). The factor \(m\) in \(D\)
+gives \(p_e\equiv1\) and \(t_e\equiv0\pmod m\). The factor \(F!\)
+makes the \(p_e\) pairwise coprime. Indeed, each is coprime to \(D\), and a prime
+dividing both \(p_e\) and \(p_f\) for \(e\ne f\) would divide
+\(|I_e-I_f|\), a positive integer at most \(F\), and hence divide \(D\).
+We chose \(B\) larger than every offset, since \(0\le t_e\le kDF<B\).
+
+By the Chinese remainder theorem there is a progression \(N=A+Qv\),
+\(v\ge0\), with \(A>0\), \(Q=m\prod_e p_e^2\), on which
+\[
+ N\equiv r\pmod m,\qquad N\equiv t_e\pmod {p_e^2}\quad\text{for all }e .
+\]
+For large \(N\), \(n_e=(N-t_e)/p_e\) is positive, divisible by \(p_e\),
+and congruent to \(r\) modulo \(m\). Thus the weight at depth \(j\)
+in \emph{each} of these tails is \(w(r+j+1)\).
+Put \(s_{e,j}=(j+1)p_e-t_e>0\), so
+\begin{equation}\label{eq:shifts}
+ p_e(n_e+j+1)=N+s_{e,j},\qquad
+ s_{e,j}=(j+1)B+D\sum_{a=0}^{k-1}(j-a)e_ab^a.
+\end{equation}
+For \(j<k\), the coefficient of \(e_j\) in \eqref{eq:shifts} is zero.
+For \(j=k\), all the coefficients are positive, so only \(e=0\)
+attains the minimum \(s_*=(k+1)B\) in that row. Earlier rows
+have other shifts because \(s_{e,j}\equiv j+1\pmod D\) and \(D>k\).
+These are the two features of the unweighted grid
+\cite[\S8]{tok} we shall use.
+
+Give its vertices the integer weights
+\(\lambda_e=\prod_{a=0}^{k-1}(-1)^{e_a}\binom{k+1}{e_a}\).
+Suppose \(F_k(w)\) is rational. Then
+\(U(N)=\sum_e\lambda_e\sigma_k(p_e)T(n_e)\) is eventually an integer.
+For \(0\le j\le k\), we have \(j+1\le F\), so \(j+1\) divides \(D\).
+Thus \(p_e\) is coprime to \(n_e+j+1\), which is congruent to \(j+1\)
+modulo \(p_e\). Multiplicativity of \(\sigma_k\) gives the exact rescaling
+\[
+ \sigma_k(p_e)\frac{\sigma_k(n_e+j+1)}{(n_e+j+1)^{i+1}}
+ =p_e^{i+1}\frac{\sigma_k(N+s_{e,j})}{(N+s_{e,j})^{i+1}} .
+\]
+We now apply Tokengrinder's weighted cancellation \cite{tok}.
+For \(j\le i<k\), vary \(e_j\) alone. Both \(s_{e,j}\) and \(w(r+j+1)\)
+stay fixed. The alternating binomial
+sum of \(p_e^{i+1}\) is zero, since \(p_e\) is affine in \(e_j\)
+and \(i+1\le k\). This removes exactly the lower orders of
+\eqref{eq:expansion}.
+
+Write \(\rho_k(x)=\sigma_k(x)/x^k=\sum_{d\mid x}d^{-k}\), and set
+\(C_{e,j}=\lambda_e p_e^{k+1}c_{kj}w(r+j+1)\). The surviving terms give
+\begin{equation}\label{eq:integer}
+ U(N)=\sum_{e,j} C_{e,j}\frac{\rho_k(N+s_{e,j})}{N+s_{e,j}}
+           +O_{k,m,w}(N^{-3/2}).
+\end{equation}
+The sum runs over all vertices and \(0\le j\le k\).
+The error estimate uses that the grid is fixed and \(n_e\sim N/p_e\).
+As \(\rho_k(x)\le2\sqrt{x}\), this integer tends to zero. It is
+therefore exactly zero for all sufficiently large \(N\) on our
+progression. Multiply \eqref{eq:integer} by \(N\). Replacing each
+\(N/(N+s_{e,j})\) by \(1\) costs \(O_{k,m,w}(N^{-1/2})\) in total.
+We have proved that rationality forces
+\begin{equation}\label{eq:forced}
+       \sum_{e,j} C_{e,j}\rho_k(N+s_{e,j})\longrightarrow0
+       \qquad(N=A+Qv,\ v\longrightarrow\infty).
+\end{equation}
+The shift \(s_*\) occurs only once, so its coefficient is
+\(C_{0,k}=B^{k+1}w(r+k+1)\ne0\).
+
+\section{Detecting one shift with a fresh prime}\label{sec:means}
+
+To contradict \eqref{eq:forced}, choose a fresh prime and compare two
+subprogressions. On one it divides none of the shifted arguments. On
+the other it divides exactly the argument with shift \(s_*\).
+The resulting change in the mean of the divisor sum is explicit.
+We include the argument from \cite[\S\S6--7]{tok} to show why it
+also applies to a signed sum on our prescribed progression.
+
+For fixed \(q,a\ge1\), the mean of \(\rho_k(qv+a)\) over \(0\le v<X\)
+has limit
+\begin{equation}\label{eq:mean}
+ \mu(q,a)=\sum_{\substack{d\ge1\\(d,q)\mid a}}\frac{(d,q)}{d^{k+1}}
+ \ \ge 1 .
+\end{equation}
+Indeed, the density of solutions of \(d\mid qv+a\) is \((d,q)/d\)
+if \((d,q)\mid a\), and zero otherwise. The number of solutions is
+at most \((qX+a)/d\), by counting the distinct positive multiples of
+\(d\) up to \(qX+a\). Thus the average contribution of \(d\) is
+at most \((q+a)/d^{k+1}\) for \(X\ge1\). This summable bound justifies
+passing the limit through the sum, including when \(k=1\).
+
+If \(\ell\) is a prime coprime to \(q\) and \(a'\equiv a\pmod q\), then
+\begin{equation}\label{eq:prime}
+ \mu(q\ell,a')=\mu(q,a)
+       \big(1-\ell^{-(k+1)}+\one_{\ell\mid a'}\,\ell^{-k}\big).
+\end{equation}
+In \eqref{eq:mean} the terms for \(\ell\nmid d\) are unchanged.
+Those for \(\ell\mid d\) have total \(\ell^{-(k+1)}\mu(q,a)\)
+before refinement, by writing \(d=\ell d'\) and using \((\ell,q)=1\).
+After refinement each such term is multiplied by \(\ell\) if
+\(\ell\mid a'\), and is zero otherwise. This gives \eqref{eq:prime}.
+
+Now choose a prime \(\ell\) coprime to \(Q\) and larger than every
+\(s_{e,j}\). Within \(N=A+Qv\) take the two subprogressions
+\(N\equiv0\pmod\ell\) and \(N\equiv-s_*\pmod\ell\).
+If \eqref{eq:forced} held, its left side would have mean zero along
+both. By \eqref{eq:prime} the second mean minus the first is
+\[
+          C_{0,k}\,\ell^{-k}\,\mu(Q,A+s_*)\ne0 .
+\]
+Only the distinguished shift contributes to this difference.
+Together with the case \(k=0\) in Section~\ref{sec:tails}, this
+contradiction proves Theorem~\ref{thm:main}.
+
+Returning to \(uE+vO\), put \(k=5\), \(m=2\) and take \(w\) to be
+\(u\) on even indices and \(v\) on odd ones. The last weight is
+\(w(r+6)=w(r)\), so either nonzero coefficient supplies the required
+starting class. This proves irrationality for every \((u,v)\ne(0,0)\)
+in \(\Q^2\), including \(E-2O\).
+For every integer \(k\ge0\), write \(f_k(z)=\sum_{n\ge1}\sigma_k(n)z^n/n!\).
+Then \(f_k(1)\) and \(f_k(-1)\) are the sum and difference of the
+two residue-class sums modulo \(2\). This change of variables has
+determinant \(-2\), so \(1,f_k(1),f_k(-1)\) are linearly independent
+over \(\Q\).
+
+\section*{Verification}
+Two collaborating AI reviewers independently checked the proof and
+exposition of the 1 December 2026 draft. A separate audit checked the
+signed tail estimates and the progression means down to \(k=1\), and
+reproduced all 72,030 degree-five cancellations using binomial polynomials.
+The program \texttt{checks/check\_grid.py} in the source directory
+checks these cancellations, verifies that only the zero vertex attains
+the minimum in the final row, and tests the period-three example and
+840 finite divisibility densities.
+
+\begin{thebibliography}{99}\small
+\bibitem{erdos} P. Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1963-14.pdf}{\emph{Quelques
+probl\`emes de th\'eorie des nombres}}, Monographies de
+L'Enseignement Math\'ematique \textbf{6} (1963), 81--135.
+\bibitem{fls} J. B. Friedlander, F. Luca and M. Stoiciu,
+\emph{On the irrationality of a divisor function series},
+Integers \textbf{7} (2007), A31.
+\href{https://doi.org/10.5281/zenodo.8288725}{doi:10.5281/zenodo.8288725}.
+\bibitem{ht} J. Han\v{c}l and R. Tijdeman,
+\emph{On the irrationality of factorial series}, Acta Arith.
+\textbf{118} (2005), 383--401.
+\href{https://doi.org/10.4064/aa118-4-5}{doi:10.4064/aa118-4-5}.
+\bibitem{opp} A. Oppenheim, \emph{Criteria for irrationality of certain
+classes of numbers}, Amer. Math. Monthly \textbf{61} (1954), 235--241.
+\href{https://doi.org/10.2307/2306389}{doi:10.2307/2306389}.
+\bibitem{pratt} K. Pratt, \emph{The irrationality of a divisor
+function series of Erd\H{o}s and Kac}, Acta Arith. \textbf{211}
+(2023), 193--228.
+\href{https://doi.org/10.4064/aa220927-1-9}{doi:10.4064/aa220927-1-9}.
+\bibitem{sp} J.-C. Schlage-Puchta, \emph{The irrationality of a
+number theoretical series}, Ramanujan J. \textbf{12} (2006), 455--460.
+\href{https://doi.org/10.1007/s11139-006-0154-3}{doi:10.1007/s11139-006-0154-3}.
+\bibitem{tok} Tokengrinder, \emph{Erd\H{o}s 252. Irrationality of the
+factorial divisor-sum series}, proof and accompanying Lean development,
+September 2026. \href{https://github.com/tokengr1nder/Erdos252}{github.com/tokengr1nder/Erdos252}.
+The geometric factorial theorem is in
+\href{https://github.com/tokengr1nder/Erdos252/blob/main/Generalizations/FactorialWeights.lean}{\texttt{FactorialWeights.lean}}
+and the argument for fixed weights by depth in
+\href{https://github.com/tokengr1nder/Erdos252/blob/main/Generalizations/WeightedTail.lean}{\texttt{WeightedTail.lean}}.
+\bibitem{yu-parity} Y. Yu, \emph{Irrationality of the residue-class
+subseries of \(\sum\sigma_k(n)/n!\) modulo \(M\) for
+\(3k/8<M\le k/2\)}, November 2026.
+\href{https://doi.org/10.5281/zenodo.24703435}{doi:10.5281/zenodo.24703435}.
+\bibitem{yu-class} Y. Yu, \emph{A residue-class variant of Erd\H{o}s
+Problem 252: irrationality for moduli \(M>k/3\)}, November 2026.
+\href{https://doi.org/10.5281/zenodo.24704743}{doi:10.5281/zenodo.24704743}.
+\bibitem{yu-sparse} Y. Yu, \emph{Erd\H{o}s Problem 252: irrationality
+for periodic weights with one allowed nonzero entry in a block},
+December 2026.
+\href{https://doi.org/10.5281/zenodo.24718957}{doi:10.5281/zenodo.24718957}.
+\bibitem{yu-degree} Y. Yu, \emph{Erd\H{o}s Problem 252: linear independence
+of residue-class subseries in a restricted range}, December 2026.
+\href{https://doi.org/10.5281/zenodo.24718959}{doi:10.5281/zenodo.24718959}.
+\end{thebibliography}
+\end{document}
