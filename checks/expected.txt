@@ -1,0 +1,5 @@
+Classical divisor identities and the sign change at 2 through 2400; 91 certified 4p tail intervals.
+Signed-weight rearrangement through 75; 423 exact prime-multiple identities.
+Six sharpness examples and 90 partial sums of a rational perturbation checked.
+Sixteen prime-sign assignments passed 256 Euler products and 256 character identities.
+One auxiliary prime passed 256 coefficient-recovery identities.

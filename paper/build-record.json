@@ -1,0 +1,12 @@
+{
+  "title": "Factorial sums of totients with arbitrary prime signs",
+  "author": "twinheterodox",
+  "edition": "3 December 2026, with the criterion for adjoining an auxiliary factorial sum",
+  "source": "paper/factorial-sums-of-totients.tex",
+  "output": "output/pdf/factorial-sums-of-totients.pdf",
+  "pages": 7,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "build": "A two-pass pdfLaTeX build with make in a clean directory reproduced the reader PDF byte for byte.",
+  "verification": "make check reproduced checks/expected.txt in the clean build. The independent audit program also reproduced its recorded results. All 44 internal links resolved. All 53 links, including the nine external references, contained visibly colored text. All seven pages were rendered and inspected. The reviews and their scope are recorded in review/scope.txt.",
+  "python_tested": "3.14.4"
+}

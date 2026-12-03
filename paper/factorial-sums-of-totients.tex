@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,needspace}
+\usepackage[letterpaper,hmargin=1.08in,top=.96in,bottom=.93in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{17568A}
+\newcommand{\papertitle}{Factorial sums of totients with arbitrary prime signs}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={twinheterodox},
+ pdftitle={\papertitle},pdfsubject={Rational linear independence of factorial sums of arithmetic functions}]{hyperref}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SF}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each prime \(p\) choose a sign \(\varepsilon_p\in\{-1,1\}\) and put
+\(f_\varepsilon(n)=n\prod_{p\mid n}(1+\varepsilon_p/p)\).
+We prove that the resulting factorial sums
+\(\sum_{n\ge1}f_\varepsilon(n)/n!\), together with \(1\), \(e\), and
+\(\sum_{n\ge1}\sigma(n)/n!\), are linearly independent over \(\Q\).
+Here \(\sigma(n)\) is the sum of the divisors of \(n\). Taking all signs
+negative gives Euler's \(\varphi\), and taking them all positive gives
+Dedekind's \(\psi\). This
+extends the factorial case of the Erd\H{o}s--Straus independence
+theorem for \(\varphi\) and \(\sigma\)~\cite{es}.
+For an integer sequence \(h(n)=o(n)\), adjoining \(\sum_{n\ge1}h(n)/n!\)
+preserves independence exactly when \(h\) is not eventually constant.
+The factorial sum of \(\sigma-\psi\) remains irrational after any
+sublinear integer perturbation of its numerators. More generally, the
+numerators \(\sum_{d\mid n}(n/d)c_d\) with integer weights \(c_d=o(d)\)
+admit such a perturbation giving a rational sum exactly when the weights
+have finite support and \(d\mid c_d\) for every \(d\). We determine
+the perturbation up to finitely many terms.
+\end{abstract}
+
+\section{A sign at each prime}
+
+Write \(\SF(u)=\sum_{n\ge1}u(n)/n!\) for the factorial sum of a
+sequence \(u\) whenever the series converges absolutely. Let
+\(\sigma(n)\) be the sum of the positive divisors of \(n\), and let
+\(\psi(n)=n\prod_{p\mid n}(1+1/p)\) be Dedekind's psi function.
+At a squarefree integer \(n\), both functions equal
+\(\prod_{p\mid n}(p+1)\). Their first disagreement is at \(4\), where
+\(\sigma(4)=7\) and \(\psi(4)=6\). Could their factorial sums differ
+by a rational number? We prove that \(\SF(\sigma)-\SF(\psi)\) is irrational.
+
+The factors of \(\psi\) suggest a broader question. Replacing the
+plus sign by a minus sign at every prime gives Euler's totient
+\(\varphi(n)=n\prod_{p\mid n}(1-1/p)\). In 1974 Erd\H{o}s and Straus
+proved a theorem for product denominators \(a_1\cdots a_n\).
+At \(a_n=n\) it gives the linear independence of
+\(1,\SF(\sigma),\SF(\varphi),\SF(h)\) whenever the integers \(h(n)\)
+are nonzero infinitely often and satisfy \(|h(n)|<n^{1/2-\delta}\)
+eventually for some \(\delta>0\)~\cite[Theorem~3.7]{es}. Taking
+\(h(n)=1\) gives \(\SF(h)=e-1\), so \(1,e,\SF(\sigma),\SF(\varphi)\)
+are linearly independent.
+What happens if we choose the sign separately at each prime?
+
+\begin{theorem}[Prime signs]\label{thm:signs}
+For each assignment of signs \(\varepsilon_p\in\{-1,1\}\) to the primes, put
+\[
+       f_\varepsilon(n)=n\prod_{p\mid n}\left(1+\frac{\varepsilon_p}{p}\right).
+\]
+The numbers \(1,e,\SF(\sigma)\) and the numbers \(\SF(f_\varepsilon)\)
+indexed by all these assignments are linearly independent over \(\Q\).
+For each integer sequence \(h(n)=o(n)\), adjoining \(\SF(h)\) as one
+further member preserves linear independence if and only if \(h\)
+is not eventually constant.
+\end{theorem}
+
+For example, the family remains linearly independent when we adjoin
+\(\sum_{n\ge1}\lfloor\sqrt n\rfloor/n!\). Its numerator grows like
+\(\sqrt n\) and exceeds the 1974 bound for every \(\delta>0\).
+If \(h(n)=H\) eventually, only finitely many terms differ from
+\(H/n!\), so \(\SF(h)=H(e-1)+r\) with \(r\in\Q\).
+
+At each prime power \(p^a\) the value \(p^{a-1}(p+\varepsilon_p)\) is
+a positive integer at most \(\sigma(p^a)\). Thus
+\(f_\varepsilon(n)\le\sigma(n)\le n^2\), ensuring convergence.
+The all-negative assignment gives \(\varphi\), and the all-positive
+assignment gives \(\psi\). Their factorial sums are therefore jointly
+independent with \(1,e,\SF(\sigma)\). In particular,
+\begin{equation}\label{eq:opening}
+           \SF(\sigma)-\SF(\psi)
+           =\sum_{n\ge1}\frac{\sigma(n)-\psi(n)}{n!}
+           \ \notin\Q .
+\end{equation}
+
+We prove Theorem~\ref{thm:signs} in Section~\ref{sec:signs}. We first
+prove \eqref{eq:opening} directly, by asking what rationality of a
+factorial sum would imply about its tails.
+
+For integer numerators \(u(n)\), multiplication by \((k-1)!\) clears
+the denominators of the terms with \(n<k\) and changes the \(k\)th
+term to \(u(k)/k\). Erd\H{o}s and Straus characterized rational sums
+by successive integer tails \cite[Theorem~2.1]{es}. To control the terms
+past the first one in our tail, we use the factorial case of Han\v{c}l
+and Tijdeman's limit-point criterion
+\cite[Theorem~2.1 and Remark~2]{ht-cantor}.
+
+\begin{lemma}[Factorial tails]\label{lem:tail}
+Suppose that \(u(n)\) are integers and \(u(n)=o(n^2)\). Then
+\[
+ T_k=(k-1)!\sum_{n\ge k}\frac{u(n)}{n!}=\frac{u(k)}k+o(1).
+\]
+If \(\SF(u)\) is rational, \(T_k\) is an integer for all sufficiently
+large \(k\), and every finite subsequential limit of \(u(k)/k\) is
+an integer.
+\end{lemma}
+
+\begin{proof}
+If \(\SF(u)\) is rational, its denominator also divides \((k-1)!\)
+for all sufficiently large \(k\). Subtracting the first \(k-1\) terms
+of the scaled sum then leaves the integer \(T_k\). To bound the error
+made by keeping only its first term, put
+\(\eta_k=\sup_{n>k}|u(n)|/[n(n-1)]\). Cancelling the last two factors
+of \(n!\) gives, for \(k\ge2\),
+\[
+ \left|T_k-\frac{u(k)}k\right|
+ \le \eta_k (k-1)!\sum_{n\ge k+1}\frac1{(n-2)!}
+ =\eta_k\left(1+\frac1k+\frac1{k(k+1)}+\cdots\right)
+ \le 2\eta_k .
+\]
+The parenthesized series is bounded by the geometric series of ratio
+\(1/k\), and \(u(n)=o(n^2)\) gives \(\eta_k\to0\). If the full sum
+is rational and \(u(k)/k\) tends to a finite limit along a subsequence,
+the integers \(T_k\) on that subsequence tend to the same limit.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:opening}]
+Take \(u=\sigma-\psi\). At each prime power \(p^a\) with \(a\ge1\),
+\(\psi(p^a)=p^a+p^{a-1}\le\sigma(p^a)\). Both functions are
+multiplicative, so \(0\le u(n)\le\sigma(n)\le n\tau(n)\le 2n^{3/2}\),
+where \(\tau(n)\) counts divisors. The last bound pairs each divisor
+\(d\le\sqrt n\) with \(n/d\). Thus Lemma~\ref{lem:tail} applies.
+
+To find a noninteger limit, start from the discrepancy \(7-6=1\)
+at \(4\). For every odd prime \(p\), multiplicativity gives
+\(u(4p)=(7-6)(p+1)\), since \(\sigma(p)=\psi(p)=p+1\).
+At the indices \(k=4p=12,20,28,44,\ldots\), Lemma~\ref{lem:tail}
+therefore gives
+\[
+       T_{4p}=(4p-1)!\sum_{n\ge4p}\frac{u(n)}{n!}
+             =\frac{p+1}{4p}+o(1)\longrightarrow\frac14 .
+\]
+If the full sum \(\SF(u)\) were rational, these tails would be integers
+for all large \(p\). Their limit \(1/4\) rules this out and proves
+\eqref{eq:opening}. Replacing \(u(n)\) by \(u(n)+h(n)\) for integers
+\(h(n)=o(n)\) preserves both
+the growth bound \(o(n^2)\) and the limit \(1/4\), so the perturbed
+sum is irrational as well.
+\end{proof}
+
+The same values \(u(4p)=p+1\) put the numerator \(\sigma-\psi\)
+outside the auxiliary-numerator bound of Erd\H{o}s and Straus.
+
+Theorem~\ref{thm:signs} gives a continuum of independent sums. Changing
+just one sign lets us separate the even and odd parts of Euler's totient
+sum. Start with \(\varphi\) and change the sign at \(2\).
+For odd \(n\) the value stays
+\(\varphi(n)\). For even \(n\) it becomes \(3\varphi(n)\), since
+\((1+1/2)/(1-1/2)=3\). If \(E\) and \(O\) denote the even and odd
+parts of \(\SF(\varphi)\), the two assignments give \(E+O\) and
+\(3E+O\). Their difference recovers \(2E\), and knowing \(E\)
+recovers \(O\). This invertible rational change of variables proves
+that \(1,E,O\) are linearly independent. For the related factorial
+sums with numerators \(\sigma_k(n)=\sum_{d\mid n}d^k\), independence
+holds jointly over \(k\ge0\) and the residue classes of \(n\) for
+any fixed modulus \cite[Theorem~3]{mixed}.
+
+\section{Which divisor weights can give a rational sum?}\label{sec:weights}
+
+In the proof of \eqref{eq:opening}, the ratios at the large indices
+\(4p\) approached the ratio at the small index \(4\). To prove
+Theorem~\ref{thm:signs} we need the same observation at an arbitrary
+index \(m\), for the numerator of a proposed rational relation. The
+divisors make this possible. For example,
+\[
+  \frac{\sigma(n)}n=\sum_{d\mid n}\frac1d,\qquad
+  \frac{\psi(n)}n=\sum_{\substack{d\mid n\\d\ {\rm squarefree}}}\frac1d .
+\]
+The first identity pairs \(d\) with \(n/d\). In the second, expanding
+the product for \(\psi(n)/n\) uses each prime at most once. At \(4p\)
+only the nonsquarefree divisors \(4\) and \(4p\) contribute to the
+difference, giving \(1/4+1/(4p)\).
+
+Give each divisor \(d\) an integer weight \(c_d\), and write
+\begin{equation}\label{eq:weights}
+       B(n)=\sum_{d\mid n}\frac{c_d}{d},\qquad
+       F_c(n)=nB(n)=\sum_{d\mid n}\frac nd\,c_d .
+\end{equation}
+We assume \(c_d=o(d)\). Then \(|c_d|\le Cd\) for some \(C\), so the
+sum of the absolute contributions to \(F_c(n)\) is at most
+\(Cn\tau(n)\le 2Cn^{3/2}\). We can collect the absolutely convergent
+factorial sum by divisors. A unit of weight at \(d\) contributes at
+\(n=d,2d,3d,\ldots\), with respective numerators \(1,2,3,\ldots\).
+Calling its factorial sum \(K_d\) gives
+\begin{equation}\label{eq:kernel}
+       K_d=\sum_{j\ge1}\frac{j}{(dj)!},\qquad
+       \SF(F_c)=\sum_{d\ge1}c_dK_d .
+\end{equation}
+
+We ask when these contributions can add up to a rational number, and
+what changes if we add integers \(h(n)=o(n)\) to the numerators.
+Even a bounded change can matter. If \(c_1=1\) is the only nonzero
+weight, then \(F_c(n)=n\) and its factorial sum is \(e\). Subtracting
+one from each numerator gives \(\sum_{n\ge1}(n-1)/n!=1\), by
+telescoping. The reason extends to every \(B\). Division by \(n!\)
+turns \(nB(n)\) into \(B(n)/(n-1)!\), putting it over the same
+denominator as the perturbation at the preceding index. Shifting the
+summation index gives
+\begin{equation}\label{eq:carry}
+       \SF(F_c+h)= B(1)+\sum_{n\ge1}\frac{h(n)+B(n+1)}{n!}.
+\end{equation}
+For example, if \(c_2=2\) is the only nonzero weight, then \(B(n)\)
+is one at even indices and zero at odd indices. Subtracting one from each
+odd numerator pairs \(-1/(2j-1)!\) with \(2j/(2j)!\), giving zero
+for every pair. This is the correction \(h(n)=-B(n+1)\) in the
+following criterion.
+
+\Needspace{9\baselineskip}
+\begin{theorem}[Divisor weights and sublinear perturbations]\label{thm:divisor}
+Let \(c_d=o(d)\) be integers, and let \(B,F_c,K_d\) be as in
+\eqref{eq:weights} and \eqref{eq:kernel}.
+\begin{enumerate}
+\item For every nonzero sequence \(c\), the number
+      \(\sum_{d\ge1}c_dK_d\) is irrational.
+\item For integers \(h(n)=o(n)\), the sum \(\SF(F_c+h)\) is rational
+      if and only if
+      \[
+      \begin{gathered}
+      c\ \text{has finite support},\qquad d\mid c_d\ \text{for every }d,\\
+      h(n)=-B(n+1)\quad\text{for all sufficiently large }n .
+      \end{gathered}
+      \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose that \(\SF(F_c+h)\) is rational. The bound on \(F_c(n)\)
+allows us to apply Lemma~\ref{lem:tail}. The normalized numerator is
+\(B(n)+h(n)/n\), and \(h(n)/n\to0\). Hence the distance from \(B(n)\)
+to the nearest integer tends to zero.
+
+\emph{Recovering the weights.}
+We can now force \(B(m)\) to be an integer at every fixed \(m\).
+Keep \(m\) fixed and let \(p\) run through the primes that do not
+divide it. Every divisor of \(mp\)
+is uniquely either \(d\) or \(pd\) for some \(d\mid m\), so
+\begin{equation}\label{eq:return}
+             B(mp)=B(m)+\sum_{d\mid m}\frac{c_{pd}}{pd}
+                 \longrightarrow B(m)
+                 \qquad (p\to\infty,\ p\ {\rm prime}).
+\end{equation}
+There are only finitely many terms in the error, and \(c_j/j\to0\).
+The numbers \(B(mp)\) approach the integers, so their limit \(B(m)\)
+is an integer. This holds for every \(m\). M\"obius inversion of the
+divisor sum in \eqref{eq:weights} now gives
+\[
+             \frac{c_d}{d}=\sum_{a\mid d}\mu(d/a)B(a)\in\Z ,
+\]
+where \(\mu\) denotes the M\"obius function. These integers tend to
+zero and hence vanish eventually. We have proved \(d\mid c_d\) for
+every \(d\) and finite support of \(c\).
+
+\emph{Determining the perturbation.}
+Under these two conditions \(B(n)\) is a finite integer linear
+combination of divisibility indicators \(\mathbf 1_{d\mid n}\). It
+is therefore bounded and periodic. The shifted numerators
+\(v(n)=h(n)+B(n+1)\) in \eqref{eq:carry} are integers with \(v(n)=o(n)\).
+
+A factorial sum with such small integer numerators is rational exactly
+when they eventually vanish. Indeed, if \(\SF(v)\) is rational,
+Lemma~\ref{lem:tail} gives integer tails \(T_k=v(k)/k+o(1)\) for
+all large \(k\). They tend to zero, so they vanish eventually.
+Removing the first term of the tail gives
+\(v(k)=kT_k-T_{k+1}\), hence \(v(k)=0\) eventually. The converse
+follows because a finite sum is rational. This small-numerator
+criterion is recorded by Han\v{c}l and Tijdeman
+\cite[Lemma~2.2]{ht-factorial}. When infinitely many numerators are
+nonzero, Oppenheim treats two cases. Theorem~4 applies if the nonzero
+terms eventually have the same sign, after negating the tail if needed.
+Theorem~8 applies if both signs occur arbitrarily late
+\cite[pp.~237--239]{oppenheim}.
+
+Since \(B(1)\) is an integer, rationality in \eqref{eq:carry} forces
+\(v(n)=0\) eventually, which is the third condition \(h(n)=-B(n+1)\).
+Conversely, the three conditions make the right side of \eqref{eq:carry}
+a finite rational sum. This proves the second assertion. For \(h=0\),
+rationality makes \(B\)
+eventually zero. Periodicity gives \(B=0\) everywhere, and inversion
+then gives \(c=0\). This proves the first assertion.
+\end{proof}
+
+For instance, any two distinct subsets of the positive integers give
+subseries of \(\sum_d K_d\) whose difference is irrational. The
+difference of their indicator sequences is a nonzero choice of weights
+in \(\{-1,0,1\}\).
+
+\section{Proof of the prime-sign theorem}\label{sec:signs}
+
+For a sign assignment \(\varepsilon\), expand the product for
+\(f_\varepsilon(n)/n\). Each subset of the primes dividing \(n\)
+contributes its product of signs divided by its product of primes.
+Thus \(f_\varepsilon=F_{\chi_\varepsilon}\) in \eqref{eq:weights}, where
+\[
+ \chi_\varepsilon(d)=
+ \begin{cases}
+  \prod_{p\mid d}\varepsilon_p,&d\text{ squarefree},\\
+  0,&d\text{ divisible by a prime square}.
+ \end{cases}
+ \qquad \chi_\varepsilon(1)=1 .
+\]
+In particular, these weights are bounded. Theorem~\ref{thm:divisor}
+says that if a linear combination of these functions with integer
+coefficients has a rational factorial sum, its combined weights vanish
+at all large divisors, even in the presence of a sublinear perturbation.
+How can the large divisors distinguish two assignments that differ
+only at a small prime?
+
+Return to the two assignments used to separate the even and odd parts of
+\(\SF(\varphi)\). Both take the sign \(-1\) at every odd prime \(q\),
+and their signs at \(2\) are \(-1\) and \(+1\), respectively. A
+combination with coefficients \(s,t\) therefore has weight \(-s-t\)
+at \(q\) and \(s-t\) at \(2q\). If both weights vanish, \(s=t=0\).
+The prime \(q\) can be arbitrarily large. The same device lets us
+distinguish a finite list of assignments using the primes where they
+differ.
+
+\begin{proof}[Proof of Theorem~\ref{thm:signs}]
+Take distinct assignments \(\varepsilon^{(1)},\ldots,\varepsilon^{(r)}\)
+and abbreviate their functions and divisor weights by \(f_i\) and
+\(\chi_i\). Fix an integer sequence \(h(n)=o(n)\). A dependence with
+\(1\) is equivalent, after clearing denominators, to a nonzero
+integer combination of the other members having a rational value.
+Write that combination as the factorial sum of
+\(a\sigma(n)+bn+\sum_i a_i f_i(n)+k h(n)\).
+Here \(\sum_{n\ge1}n/n!=e\), and \(k=0\) tests the original family.
+Treat \(k h(n)=o(n)\) as the perturbation in Theorem~\ref{thm:divisor}.
+In the remaining numerator, \(\sigma\) has weight \(1\) at every
+divisor and \(n\) has weight \(1\) only at \(d=1\). The combined
+divisor weights are therefore
+\begin{equation}\label{eq:relation}
+           c_d=a+b\mathbf 1_{d=1}+\sum_{i=1}^r a_i\chi_i(d).
+\end{equation}
+Suppose the factorial sum is rational. The weights in
+\eqref{eq:relation} are bounded, so Theorem~\ref{thm:divisor} gives
+\(c_d=0\) for all sufficiently large \(d\). At a large prime square
+\(d=p^2\) the only surviving weight is \(a\). Hence \(a=0\).
+
+For each pair of assignments, choose a prime at which they differ.
+Let \(P\) be the resulting finite set and \(D=\prod_{p\in P}p\).
+As in the example at \(2\), we want to read the signs at these
+possibly small primes using indices where the combined weight is zero.
+Choose a single prime \(q\notin P\) large enough that \(c_m=0\) for
+every \(m\ge q\). For every \(d\mid D\) the index \(qd\) is squarefree,
+and \(\chi_i(qd)=\varepsilon_q^{(i)}\chi_i(d)\). Equation~\eqref{eq:relation}
+at \(qd>1\) becomes
+\[
+       0=\sum_{i=1}^r a_i\varepsilon_q^{(i)}\chi_i(d)
+           \qquad(d\mid D).
+\]
+The sign at \(q\) is fixed for each \(i\). To isolate the \(j\)th
+coefficient multiply by \(\chi_j(d)\) and sum over \(d\mid D\).
+Including or omitting each prime of \(P\) in the divisor \(d\) gives
+\[
+       \sum_{d\mid D}\chi_i(d)\chi_j(d)
+         =\prod_{p\in P}(1+\varepsilon_p^{(i)}\varepsilon_p^{(j)}).
+\]
+For \(i\ne j\) the prime chosen for this pair makes one factor zero.
+For \(i=j\) the product is \(2^{|P|}\). Thus
+\(2^{|P|}a_j\varepsilon_q^{(j)}=0\), which forces \(a_j=0\) for
+each \(j\). For a single assignment this uses the empty product \(D=1\)
+and just the equation at \(q\).\footnote{From the accompanying source
+directory, \texttt{python3 checks/check\_examples.py} tests these
+coefficient identities with \(P=\{2,3,5\}\) and \(q=7\), including both
+possible signs at \(7\) for every assignment on \(P\).}
+
+It remains to decide when \(b e+k\SF(h)\) is rational.
+Only \(c_1=b\) can remain, so \(B(n)=b\) for all \(n\).
+Theorem~\ref{thm:divisor} now says that rationality is equivalent to
+\(k h(n)=-b\) for all sufficiently large \(n\). If \(k=0\), this gives
+\(b=0\), proving independence of the original family. If \(k\ne0\),
+then \(h(n)=-b/k\) eventually. Conversely, if \(h(n)=H\) eventually,
+the sequence \(h(n)-H\) has finite support, so
+\(\SF(h)-H(e-1)\in\Q\). This gives the dependence in the exceptional
+case and proves both assertions.
+\end{proof}
+
+In particular, take any integer combination of \(n,\sigma(n)\) and
+finitely many distinct \(f_\varepsilon(n)\), with a nonzero coefficient
+on \(\sigma\) or on one of the \(f_\varepsilon\). Its factorial sum
+remains irrational after adding any integers \(h(n)=o(n)\) to the
+numerators. This includes every nonzero integer combination of
+\(\SF(\sigma),\SF(\varphi)\) and \(\SF(\psi)\).
+
+The word \emph{totient} here has its classical meaning. Vaidyanathaswamy
+\cite[pp.~612, 614]{vaid} used it for the Dirichlet convolution of one
+completely multiplicative function with the Dirichlet inverse of another.
+Indeed, take \(g\) completely multiplicative with \(g(p)=-\varepsilon_p\).
+Its Dirichlet inverse at \(d\) is \(\mu(d)g(d)=\chi_\varepsilon(d)\).
+Convolving with \(n\mapsto n\) in \eqref{eq:weights} gives \(f_\varepsilon\),
+as in Haukkanen's formulation \cite[p.~886]{haukkanen}.
+
+\section{Other divisor weights and the growth threshold}
+
+\paragraph{An integer in every local factor.}
+For a fixed integer \(t\), put \(g_t(n)=n\prod_{p\mid n}(1+t/p)\).
+The values \(t=-1,0,1\) give \(\varphi(n),n,\psi(n)\), respectively.
+Here the number of distinct primes in a squarefree divisor determines
+its weight. Varying that number will distinguish the parameters.
+
+\begin{corollary}\label{cor:parameter}
+The numbers \(1,\SF(\sigma)\) and \(\SF(g_t)\) for \(t\in\Z\) are
+linearly independent over \(\Q\).
+\end{corollary}
+
+\begin{proof}
+Expanding \(g_t(n)/n\) gives weight \(t^j\) at a product of \(j\)
+distinct primes and zero at any divisor containing a prime square.
+The weight at \(1\) is always \(1\). To apply Theorem~\ref{thm:divisor},
+we must allow for \(|t|>1\). Each prime \(p>t^2\) in a squarefree
+divisor \(d\) contributes \(|t|\le\sqrt p\), and the finitely many
+smaller primes contribute at most a constant depending on \(t\).
+Hence the absolute weight is at most \(C_t\sqrt d=o(d)\), also for
+\(t=0\). Every finite integer combination still has sublinear weights.
+
+Suppose such a combination has rational factorial sum. The unperturbed
+part of Theorem~\ref{thm:divisor} makes its combined weight zero at
+\emph{every} divisor. At \(d=4\) this sets the coefficient of
+\(\sigma\) to zero. Let \(t_1,\dots,t_r\) be the distinct remaining
+parameters, with coefficients \(a_1,\ldots,a_r\). Evaluating the
+weights at \(d=1\), at a prime, at a product of two distinct primes,
+and so on gives
+\[
+      \sum_{i=1}^r a_i t_i^j=0 \qquad (0\le j<r),
+\]
+where the first equation is \(\sum_i a_i=0\). The Vandermonde
+determinant \(\prod_{i<j}(t_j-t_i)\) is nonzero, so all \(a_i\) vanish.
+\end{proof}
+
+\paragraph{Why sublinear growth is sharp.}
+How large must integer weights be before an infinite combination of
+the \(K_d\) can be rational? Choose a positive integer \(M\) and
+prescribe \(F_c(M)=1\) and \(F_c(n)=0\) for \(n\ne M\). Then \(B(M)=1/M\) and
+\(B(n)=0\) elsewhere. Inverting \eqref{eq:weights} forces
+\(c_{Mt}=t\mu(t)\) for \(t\ge1\) and \(c_d=0\) off the multiples of
+\(M\). Indeed, substituting back gives
+\[
+          F_c(Mu)=u\sum_{t\mid u}\mu(t)=\mathbf 1_{u=1}.
+\]
+Given any \(\delta>0\), choose \(M\ge 1/\delta\). These weights satisfy
+\(|c_d|\le d/M\le\delta d\), but their factorial sum is \(1/M!\).
+At \(d=Mp\) for prime \(p\) we have \(|c_d|/d=1/M\). Thus an arbitrarily
+small positive linear bound already allows infinitely supported rational
+examples.
+
+\paragraph{The classical finite-support case.}
+For finite sets of divisors one can say more about the numbers
+\(K_d=\sum_{j\ge1}j/(dj)!\). Using \(j/(dj)!=1/[d(dj-1)!]\)
+selects the exponents congruent to \(-1\) modulo \(d\) from the
+exponential series. The roots-of-unity filter gives Olivier's formula
+\cite[p.~245, (18)]{olivier} in the normalization
+\[
+           K_d=\frac1d\sum_{\substack{m\ge0\\m\equiv-1\pmod d}}\frac1{m!}
+               =\frac1{d^2}\sum_{\zeta^d=1}\zeta e^\zeta .
+\]
+Consider a finite linear relation among \(1\) and the \(K_d\) with
+algebraic coefficients. Let \(D\) be the largest index with nonzero
+coefficient. For a primitive \(D\)th root \(\zeta\), the exponential
+\(e^\zeta\) occurs only in \(K_D\), with coefficient \(\zeta/D^2\ne0\).
+The constant \(1=e^0\) has a different exponent. The
+Lindemann--Weierstrass theorem \cite[\S3, III]{weierstrass} gives
+linear independence of exponentials at distinct algebraic exponents
+over the algebraic numbers, ruling out the relation. This classical
+argument uses a largest index \(D\). For the infinite sums in
+Theorem~\ref{thm:divisor}, the limit along \(mp\) in \eqref{eq:return}
+determines \(B(m)\) at every fixed \(m\). M\"obius inversion then
+recovers the divisor weights.
+
+\section*{Verification}
+Two AI research agents reviewed the initial December~3, 2026 manuscript.
+One checked all the proofs, and the other reviewed the opening three
+sections for exposition and historical attribution. An independent audit
+of the subsequent December~3 version with one auxiliary prime checked
+all the proofs, including the criterion for adjoining \(\SF(h)\), and
+reproduced its PDF byte for byte. The accompanying program checks the
+divisor identities through \(n=2400\), six examples at the linear-growth
+boundary and all sixteen sign assignments on four primes.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{es} P. Erd\H{o}s and E.\,G. Straus,
+On the irrationality of certain series,
+\emph{Pacific J. Math.} \textbf{55} (1974), 85--92.
+\doi{10.2140/pjm.1974.55.85}.
+
+\bibitem{ht-cantor} J. Han\v{c}l and R. Tijdeman,
+On the irrationality of Cantor and Ahmes series,
+\emph{Publ. Math. Debrecen} \textbf{65} (2004), 371--380.
+\doi{10.5486/PMD.2004.3254}.
+
+\bibitem{ht-factorial} J. Han\v{c}l and R. Tijdeman,
+On the irrationality of factorial series,
+\emph{Acta Arith.} \textbf{118} (2005), 383--401.
+\doi{10.4064/aa118-4-5}.
+
+\bibitem{haukkanen} P. Haukkanen, Some properties of totients,
+\emph{Ramanujan J.} \textbf{65} (2024), 885--896.
+\doi{10.1007/s11139-024-00921-7}.
+
+\bibitem{olivier} L. Olivier,
+Bemerkungen \"uber eine Art von Functionen, welche \"ahnliche
+Eigenschaften haben, wie der Cosinus und Sinus,
+\emph{J. reine angew. Math.} \textbf{2} (1827), 243--251.
+\doi{10.1515/crll.1827.2.243}.
+
+\bibitem{oppenheim} A. Oppenheim,
+Criteria for irrationality of certain classes of numbers,
+\emph{Amer. Math. Monthly} \textbf{61} (1954), 235--241.
+\doi{10.1080/00029890.1954.11988450}.
+
+\bibitem{mixed} twinheterodox, Linear independence of factorial divisor
+sums (2026). \href{https://hexagonmath.org/2612.00272v1}{Hexagon:2612.00272v1}.
+
+\bibitem{vaid} R. Vaidyanathaswamy,
+The theory of multiplicative arithmetic functions,
+\emph{Trans. Amer. Math. Soc.} \textbf{33} (1931), 579--662.
+\doi{10.1090/S0002-9947-1931-1501607-1}.
+
+\bibitem{weierstrass} K. Weierstrass,
+Zu Lindemann's Abhandlung: \guillemotright \"Uber die Ludolph'sche Zahl\guillemotleft{}
+(1885), in
+\emph{Mathematische Werke}, vol.~II, Mayer \& M\"uller, Berlin, 1895,
+341--362. \doi{10.1017/CBO9781139567817.017}.
+\end{thebibliography}
+\end{document}
