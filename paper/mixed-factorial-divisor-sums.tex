@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,needspace}
+\usepackage[letterpaper,hmargin=1.04in,top=.84in,bottom=.87in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{17568A}
+\newcommand{\papertitle}{Linear independence of factorial divisor sums}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={twinheterodox},
+  pdftitle={\papertitle},pdfsubject={Irrationality and rational linear independence of factorial divisor sums}]{hyperref}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each integer \(k\ge0\), let \(\sigma_k(n)\) be the sum of the \(k\)th powers
+of the positive divisors of \(n\), and put \(\alpha_k=\sum_{n\ge1}\sigma_k(n)/n!\).
+We prove unconditionally that \(1,\alpha_0,\ldots,\alpha_r\) are linearly
+independent over \(\Q\) for every \(r\ge0\). Assuming Schinzel's hypothesis~H,
+Deajim and Siksek~\cite{ds} proved that \(1,\alpha_1,\ldots,\alpha_{50}\)
+are linearly independent. Our theorem answers Tokengrinder's question about
+polynomial divisor sums~\cite{tok-question}. In particular,
+\(\sum_{n\ge1}(\sigma_5(n)+\sigma_2(n))/n!\) is irrational.
+For each fixed modulus \(m\), the sums obtained by restricting
+\(\alpha_k\) to \(n\equiv a\pmod m\) are jointly linearly independent
+with \(1\) over \(\Q\) as the degree \(k\) and the residue class \(a\) vary.
+\end{abstract}
+
+\section{Can two irrational divisor sums have a rational sum?}
+
+For a positive integer \(n\) and a nonnegative integer \(k\), write
+\[
+   \sigma_k(n)=\sum_{d\mid n}d^k,\qquad
+   \alpha_k=\sum_{n=1}^{\infty}\frac{\sigma_k(n)}{n!},
+\]
+where the divisors are positive. Erd\H{o}s and Kac asked whether
+\(\alpha_k\) is irrational for every positive \(k\)
+\cite[p.~213]{erdos}. The individual irrationalities of \(\alpha_2\)
+and \(\alpha_5\) are known \cite{erdos,tok}. Could their sum nevertheless
+be rational? We prove that it is irrational. Tokengrinder posed this
+example when asking what happens if the powers \(d^k\) are replaced
+by a polynomial in the divisor \(d\) \cite{tok-question}.
+
+Deajim and Siksek studied the underlying independence question in 2011.
+Assuming Schinzel's hypothesis~H on simultaneous prime values of
+polynomials, they gave a criterion for \(1,\alpha_1,\ldots,\alpha_r\)
+to be linearly independent over \(\Q\), and verified its finite condition
+at \(r=50\) \cite[Theorem~2]{ds}, as also recorded by Pratt
+\cite[\S1]{pratt}. Thus their result already implies the irrationality
+of \(\alpha_2+\alpha_5\) under hypothesis~H. We prove independence
+unconditionally for every \(r\), also including \(\alpha_0\), the series
+for the divisor-counting function.
+
+\begin{theorem}[Independence across degrees]\label{thm:degrees}
+For every integer \(r\ge0\), the numbers \(1,\alpha_0,\alpha_1,\ldots,\alpha_r\)
+are linearly independent over \(\Q\).
+\end{theorem}
+
+\begin{corollary}[Polynomial divisor sums]\label{cor:polynomial}
+Let \(P\in\Q[X]\) be nonzero and put \(F_P(n)=\sum_{d\mid n}P(d)\).
+Then \(\sum_{n\ge1}F_P(n)/n!\) is irrational. In particular,
+\[
+    \sum_{n=1}^{\infty}\frac{\sigma_5(n)+\sigma_2(n)}{n!}
+       =\alpha_5+\alpha_2\ \notin\Q .
+\]
+More generally, \(\alpha_5-t\alpha_2\) is irrational for every \(t\in\Q\).
+\end{corollary}
+
+\begin{proof}
+Writing \(P(X)=\sum_{k=0}^r c_kX^k\) identifies the series as
+\(\sum_{k=0}^r c_k\alpha_k\). A rational value would give a relation in
+Theorem~\ref{thm:degrees} with at least one nonzero \(c_k\).
+The examples take \(P(X)=X^5+X^2\) and \(P(X)=X^5-tX^2\).
+\end{proof}
+
+\subsection*{Degrees and residue classes together}
+There is a stronger way to test whether the degrees can cancel. Split
+the summation indices into even and odd values. One may now assign
+different coefficients to the even and odd parts of \(\alpha_2\), and
+another pair of coefficients to the parts of \(\alpha_5\). The following
+theorem allows every degree and every fixed modulus in this construction.
+
+\begin{theorem}[Independence in residue classes]\label{thm:classes}
+Fix an integer \(m\ge1\), and put
+\[
+   S_{k,m}(a)=\sum_{\substack{n\ge1\\n\equiv a\pmod m}}
+                    \frac{\sigma_k(n)}{n!}
+   \qquad (k\ge0,\ 0\le a<m).
+\]
+Then \(1\) and all the numbers \(S_{k,m}(a)\) are linearly independent
+over \(\Q\). Equivalently, for any finite list of rational \(m\)-periodic
+functions \(w_0,\ldots,w_r\), at least one of which is nonzero,
+\begin{equation}\label{eq:weighted}
+    \sum_{n=1}^{\infty}\frac{1}{n!}
+                    \sum_{k=0}^r w_k(n)\sigma_k(n) \ \notin\Q .
+\end{equation}
+\end{theorem}
+
+Indeed, \(w_k(a)\) is exactly the coefficient of \(S_{k,m}(a)\). For
+\(m=1\) the only class gives \(S_{k,1}(0)=\alpha_k\), so a proof of
+Theorem~\ref{thm:classes} proves Theorem~\ref{thm:degrees} as well.
+We give that proof in Sections~\ref{sec:tails}--\ref{sec:mean}.
+In polynomial language, each class \(a\) may have its own
+\(P_a(X)=\sum_k w_k(a)X^k\). The corresponding factorial sum with
+numerator \(\sum_{d\mid n}P_{n\bmod m}(d)\) is irrational as soon as
+one of these polynomials is nonzero.
+
+For example, write \(E_k=S_{k,2}(0)\), \(O_k=S_{k,2}(1)\).
+Then \(1,E_2,O_2,E_5,O_5\) are linearly independent. In particular
+subtracting the odd part of \(\alpha_2\) from the even part of
+\(\alpha_5\) gives an irrational number. There is also a formulation
+for the full and alternating series. If
+\(\beta_k=\sum_{n\ge1}(-1)^n\sigma_k(n)/n!\), then
+\(\alpha_k=E_k+O_k\) and \(\beta_k=E_k-O_k\).
+This invertible rational change of variables gives joint independence
+of \(1,\alpha_0,\beta_0,\ldots,\alpha_r,\beta_r\) for every \(r\).
+
+\subsection*{Earlier results}
+In his 1957 account \cite[p.~213, n.~2]{erdos}, Erd\H{o}s credits
+J.\,B.~Kelly's 1953 solution at degree one \cite{kelly} and
+R.~Breusch's 1954 solution at degree two \cite{breusch}.
+Schlage-Puchta \cite{sp} and,
+independently, Friedlander, Luca and Stoiciu \cite{fls} proved
+irrationality at degree three in 2006 and 2007. Pratt's 2022
+preprint, published in 2023, settled degree four \cite[Theorem~1]{pratt}.
+In 2026 Tokengrinder gave a factorial-tail proof of individual
+irrationality in every degree \cite{tok}. He also allowed a polynomial
+in \(n\) to be added to \(\sigma_k(n)\) for \(k\ge1\) \cite{tok-question}.
+His question places the polynomial on each divisor, giving
+\(\sum_{d\mid n}P(d)\) for nonzero \(P\) with \(P(0)=0\).
+Corollary~\ref{cor:polynomial} permits a constant term too, because
+\(\sum_{d\mid n}1=\sigma_0(n)\).
+
+An unconditional mixed case predates the work of Deajim and Siksek.
+Specialized to denominator \(n!\), Theorem~3.7 of Erd\H{o}s and
+Straus \cite{es} gives independence of \(1,\alpha_1\), the factorial
+sum of Euler's totient \(\varphi\), and \(\sum_{n\ge1}d_n/n!\), when
+the integers \(d_n\) are infinitely often nonzero and satisfy
+\(\lvert d_n\rvert<n^{1/2-\delta}\) eventually for some \(0<\delta<1/2\).
+Take \(d_n=w(n)\sigma_0(n)\) for any nonzero periodic integer weight
+\(w\). The divisor bound \(\sigma_0(n)\ll_\varepsilon n^\varepsilon\)
+permits \(\delta=1/4\). For any one fixed modulus \(m\), varying the
+\(m\)-periodic weight \(w\) gives joint independence of \(1\), the
+unweighted \(\alpha_1\), the totient sum and all the degree-zero
+residue-class sums \(S_{0,m}(a)\).
+
+For residue-class sums, Yu \cite[Theorem~1]{yu} obtained independence
+across degrees within a single class \(a\bmod m\), for \(m\ge2\) and
+\(k\ge5\) in the range \(2m\le k<U\), where \(U=14m/5\) if \(m\mid2a\)
+and \(U=8m/3\) otherwise. At \(m=3\), for instance, this includes
+degrees \(6,7,8\) in class zero. Our earlier Theorem~1 in \cite{fixed}
+allowed all classes simultaneously at one fixed degree. In
+Theorem~\ref{thm:classes} the coefficients can vary independently with
+both the class and the degree.
+
+\subsection*{Idea of the proof}
+Suppose the sum in \eqref{eq:weighted} is rational. On clearing
+denominators in the weights, multiplying the tail after \(n\) by \(n!\)
+then gives an integer for all large \(n\). Tokengrinder's proof
+\cite[\S\S6--10]{tok} combines several such tails to cancel their
+largest terms. Its multipliers depend on the divisor degree. The
+fixed-degree extension \cite[\S\S2--4]{fixed} keeps the periodic
+weight the same across the tails at each depth by putting their
+starting indices in one residue class.
+
+Here a single integer combination must work for every degree present.
+We impose each degree's cancellation conditions as linear equations
+on the same coefficients. Arranging the tails in a grid gives more
+unknowns than equations. The difficulty is that a nonzero solution
+might cancel the very term we need to retain. We give every tail a
+different final shift, so any surviving coefficient supplies a term
+that occurs just once. Rationality would force the remaining expression
+to have mean zero on every subprogression. Choosing a prime that
+divides exactly one shifted argument on one subprogression and none
+on a second gives two different means.
+
+\section{What must cancel in a factorial tail}\label{sec:tails}
+
+Clear the denominators of the weights in \eqref{eq:weighted} and call
+the resulting sum \(F\). Write \(K\) for the largest index of a nonzero
+weight, \(f(n)=\sum_{h=0}^K w_h(n)\sigma_h(n)\), and
+\[
+      T(n)=n!\sum_{t\ge1}\frac{f(n+t)}{(n+t)!}.
+\]
+Pairing divisors gives \(\sigma_h(x)\le x^h\sigma_0(x)\le2x^{h+1/2}\),
+which also proves absolute convergence. If \(F\) is rational, then
+\(T(n)=n!F-\sum_{t=1}^n (n!/t!)f(t)\) is an integer once \(n!\)
+contains its denominator. Only the combined tail has to be integral.
+This factorial-tail integrality already occurs in the individual-degree
+argument of Schlage-Puchta \cite[p.~456]{sp}.
+
+For each \(h\) we need accuracy \(o(1/n)\), since we shall ultimately
+multiply a combination of tails by a quantity proportional to \(n\).
+At the \((j+1)\)st place in the tail set \(x=n+j+1\).
+For \(0\le j\le h\) expand the reciprocal factorial product as
+\begin{equation}\label{eq:expansion}
+ \frac{n!}{(n+j+1)!}
+ =\frac{1}{x(x-1)\cdots(x-j)}
+ =\sum_{i=j}^h\frac{c_{ij}}{x^{i+1}}+O_h(x^{-h-2}),
+ \qquad
+ c_{ij}=[z^{i-j}]\prod_{v=1}^j(1-vz)^{-1}.
+\end{equation}
+The empty product is \(1\), and \(c_{jj}=1\). After multiplication by
+\(w_h(x)\sigma_h(x)\) the error is \(O(n^{-3/2})\). The first omitted
+place, \(t=h+2\), contributes the same order. For later \(t\), the
+majorants \((n+t)^{h+1/2}n!/(n+t)!\) have successive ratios at most
+\(2^{h+1/2}/(n+t+1)\). Thus the whole omitted tail is \(O(n^{-3/2})\).
+All degrees and weights are fixed in this estimate.
+
+When \(K=0\), the result also follows from Oppenheim's small-numerator
+criterion as stated by Han\v{c}l and Tijdeman \cite[Lemma~2.2]{ht}.
+Here the only retained term is \(O(n^{-1/2})\). Rationality
+makes \(T(n)\) an integer tending to zero, hence zero for all large
+\(n\). The identity \((n+1)T(n)-T(n+1)=w_0(n+1)\sigma_0(n+1)\)
+then forces the periodic function \(w_0\) to vanish. This proves the
+degree-zero case.
+
+Assume \(K\ge1\). A retained term of degree \(h\), order \(i\), and
+depth \(j+1\) contains \(\sigma_h(x)/x^{i+1}\). When \(i<h\) this
+factor is at least \(x^{h-i-1}\), since \(x\) divides itself.
+At \(i=h\) it is at most \(2/\sqrt{x}\). We shall cancel all orders
+\(i<h\), and also the last order \(i=h\) for every \(h<K\). The
+reason for this extra cancellation is that after multiplication by
+\(x\) even a last-order term contains \(\sigma_h(x)/x^h\ge1\).
+We want only the highest degree left at that stage.
+
+\subsection*{Two degrees and three tails}
+The case \(K=1,\ m=2\) shows how one choice of coefficients can serve
+two degrees. Use multipliers \(p=3,5,7\) and corresponding offsets
+\(b_p=0,2,4\). By the Chinese remainder theorem choose \(N\) of any
+prescribed parity \(r\) with \(N\equiv b_p\pmod{p^2}\) for each \(p\).
+The indices \(n_p=(N-b_p)/p\) all have parity \(r\) and are multiples
+of \(p\). At depth one, \(p(n_p+1)=N+3\) for all three indices. As
+\(p\) is coprime to \(n_p+1\), multiplicativity gives
+\[
+       \frac{\sigma_h(n_p+1)}{n_p+1}
+       =\frac{p}{\sigma_h(p)}\,\frac{\sigma_h(N+3)}{N+3}.
+\]
+Thus the two degrees require a vector orthogonal to the two rows of
+multipliers below. The last row shows the shifts at depth two.
+\[
+\begin{array}{crrr}
+ p&3&5&7\\ \midrule
+ p/\sigma_0(p)&3/2&5/2&7/2\\
+ p/\sigma_1(p)&3/4&5/6&7/8\\
+ 2p-b_p&6&8&10
+\end{array}
+\]
+The vector \((35,-63,30)\) annihilates both multiplier rows, so the
+terms with shift \(3\) cancel in \(U=35T(n_3)-63T(n_5)+30T(n_7)\).
+At depth two, only degree one has a retained term. Since
+\(3(n_3+2)=N+6\) and \(\sigma_1(3)=4\), the first tail contributes
+\[
+     35w_1(r)\frac{\sigma_1(n_3+2)}{(n_3+2)^2}
+        =\frac{315}{4}\,w_1(r)\frac{\sigma_1(N+6)}{(N+6)^2}.
+\]
+The same calculation for \(p=5,7\) gives the coefficient vector
+\(\tfrac{105}{4}w_1(r)(3,-10,7)\) at shifts \(6,8,10\), respectively.
+Choose \(r\) with \(w_1(r)\ne0\). Each term tends to zero since
+\(\sigma_1(t)/t^2\le2/\sqrt{t}\), and the tail expansion has error
+\(O(N^{-3/2})\). If \(F\) is rational, \(U\) is therefore an integer
+tending to zero, so \(U=0\) for all sufficiently large \(N\).
+
+Write \(\rho_1(t)=\sigma_1(t)/t\). Multiplying the expansion of \(U=0\)
+by \(N\) and dividing by \(\tfrac{105}{4}w_1(r)\) gives
+\[
+       3\rho_1(N+6)-10\rho_1(N+8)+7\rho_1(N+10)=O(N^{-1/2}).
+\]
+Here replacing \(N/(N+s)\) by \(1\) costs \(O(N^{-1/2})\) since
+\(\rho_1(N+s)=O(\sqrt N)\). On \(N\equiv-6\pmod{11}\) only \(N+6\)
+is divisible by \(11\). On \(N\equiv0\pmod{11}\) none of the three
+arguments is. Section~\ref{sec:mean} shows that \(\rho_1(N+6)\) has
+different limiting means on these two subprogressions, while each of
+the other two terms has the same mean on both. The displayed sum would
+thus have two different means, although it tends to zero on both.
+
+\section{One integer combination for all degrees}\label{sec:grid}
+
+In general the row \(p/\sigma_h(p)\) in the example becomes
+\(p^{i+1}/\sigma_h(p)\). We need enough indices to cancel these rows
+for every lower degree and order, while each index must have its own
+shift at depth \(K+1\). The number of triples \((h,i,j)\) that we
+wish to cancel, including any whose Taylor coefficient is zero, is
+\begin{equation}\label{eq:count}
+  C=\sum_{h=0}^{K-1}\binom{h+2}{2}+\binom{K+1}{2}
+   =\binom{K+2}{3}+\binom{K+1}{2}.
+\end{equation}
+The sum counts \(0\le j\le i\le h\) at each \(h<K\). The last term
+counts \(0\le j\le i<K\) at \(h=K\).
+
+Use \(K\) coordinates, one for each depth to be cancelled. Take
+\(L=C+1\) choices per coordinate, and index the tails by
+\(e=(e_0,\ldots,e_{K-1})\in\{0,\ldots,L-1\}^K\). We first construct
+the indices, then solve for their coefficients.
+
+\begin{lemma}\label{lem:grid}
+One can choose positive integral dilations \(p_e\), offsets \(b_e\ge0\),
+and positive shifts \(s_{e,j}=(j+1)p_e-b_e\), \(0\le j\le K\), with
+the following properties.
+\begin{enumerate}
+\item For \(j<K\), varying \(e_j\) alone leaves \(s_{e,j}\) fixed.
+The shifts \(s_{e,K}\) are all distinct and occur at no earlier depth.
+\item For any \(r\bmod m\) there is a progression \(N=A+Qv\),
+\(v\ge0\), on which \(n_e=(N-b_e)/p_e\) is a positive integer
+congruent to \(r\bmod m\) and \(\gcd(p_e,n_e+j+1)=1\) for all \(e,j\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+To keep \((j+1)p_e-b_e\) fixed along coordinate \(j\), an increment
+in \(b_e\) along that coordinate should be \(j+1\) times the increment
+in \(p_e\). Give the increments distinct place values. Set \(R=K(L-1)+1\)
+and write
+\[
+ I_e=\sum_{a=0}^{K-1}e_aR^a,\qquad
+ J_e=\sum_{a=0}^{K-1}(a+1)e_aR^a,\qquad
+ H=(L-1)\sum_{a=0}^{K-1}R^a .
+\]
+For positive integers \(B,D\) to be chosen below, put
+\[
+       p_e=B+DI_e,\qquad b_e=DJ_e,\qquad
+       s_{e,j}=(j+1)B+D\sum_{a=0}^{K-1}(j-a)e_aR^a .
+\]
+For \(K=2\) and \(e=(x,y)\), the three shifts are
+\[
+       B-DRy,\qquad 2B+Dx,\qquad 3B+D(2x+Ry).
+\]
+Varying \(x\) fixes the first shift, and varying \(y\) fixes the second.
+The third determines both coordinates. Dividing \(2x+Ry\) by \(R\)
+gives quotient \(y\) and remainder \(2x\), since \(0\le2x<R\).
+
+For general \(K\), the zero coefficient at \(a=j\) gives the required constancy. For
+\(j=K\) the digits \((K-a)e_a\) are between \(0\) and \(R-1\),
+and each digit determines \(e_a\). Hence every final shift determines
+its vertex. Now choose \(D=m(H+K+1)!\) and \(B=1+KDH\).
+Shifts at depth \(j+1\) are congruent to \(j+1\bmod D\),
+so no earlier shift equals a final one. All shifts are positive since
+\(b_e\le KDH<B\le p_e\).
+
+To realize all the indices on the same progression, observe that the
+\(p_e\) are pairwise coprime. A prime dividing two distinct \(p_e,p_f\)
+is coprime to \(D\), since \(p_e\equiv1\pmod D\). It must therefore
+divide \(I_e-I_f\). This is a nonzero integer of absolute value at
+most \(H\), so every one of its prime factors divides \(D\). Thus the
+Chinese remainder theorem gives \(N\equiv r\pmod m\) and
+\(N\equiv b_e\pmod{p_e^2}\) for all \(e\), on a progression of
+modulus \(Q=m\prod_e p_e^2\). Increase \(A\) by a multiple of \(Q\)
+to make every \(n_e\) positive. Then \(n_e\equiv r\pmod m\), since
+\(p_e\equiv1,\ b_e\equiv0\pmod m\). The squares \(p_e^2\) ensure
+\(p_e\mid n_e\). Each prime factor of \(j+1\le K+1\) divides \(D\),
+so \(\gcd(p_e,n_e+j+1)=\gcd(p_e,j+1)=1\).
+\end{proof}
+
+Choose \(r\) with \(w_K(r+K+1)\ne0\) and use the progression of
+Lemma~\ref{lem:grid}. The weight at depth \(j+1\) is now \(w_h(r+j+1)\)
+for every vertex. Since \(p_e(n_e+j+1)=N+s_{e,j}\), coprimality gives
+\begin{equation}\label{eq:rescale}
+ \frac{\sigma_h(n_e+j+1)}{(n_e+j+1)^{i+1}}
+    =\frac{p_e^{i+1}}{\sigma_h(p_e)}
+       \frac{\sigma_h(N+s_{e,j})}{(N+s_{e,j})^{i+1}} .
+\end{equation}
+For each triple counted in \eqref{eq:count}, fix the coordinates other
+than \(e_j\). On the resulting line the last fraction in
+\eqref{eq:rescale} is constant. The equation for this line is
+\begin{equation}\label{eq:kernel}
+        \sum_{e\ {\rm on\ the\ line}}u_e\,\frac{p_e^{i+1}}{\sigma_h(p_e)}=0 .
+\end{equation}
+There are \(L^K\) unknowns and at most \(CL^{K-1}<L^K\) equations.
+Their coefficients are rational. Take a nonzero rational solution and
+clear its denominators to obtain integers \(u_e\). In
+\(U(N)=\sum_e u_eT(n_e)\) all the prescribed terms cancel by
+\eqref{eq:kernel}, regardless of the signs of the weights.
+
+Only the terms \(h=i=K\) remain. Set
+\(\rho_K(x)=\sigma_K(x)/x^K=\sum_{d\mid x}d^{-K}\). Collecting
+terms with the same shift gives finitely many rational coefficients
+\(C_s\) such that
+\begin{equation}\label{eq:survive}
+       U(N)=\sum_s C_s\frac{\rho_K(N+s)}{N+s}+O(N^{-3/2}).
+\end{equation}
+The error estimate from Section~\ref{sec:tails} applies because there
+are finitely many fixed \(p_e,b_e,u_e\) and \(n_e\sim N/p_e\).
+Choose any vertex \(e_*\) with \(u_{e_*}\ne0\). Its shift
+\(s_*=s_{e_*,K}\) occurs exactly once. Since \(c_{KK}=1\), its coefficient is
+\begin{equation}\label{eq:nonzero}
+       C_{s_*}=u_{e_*}\,\frac{p_{e_*}^{K+1}}{\sigma_K(p_{e_*})}
+                       w_K(r+K+1)\ne0 .
+\end{equation}
+This explains why every final shift had to be isolated before solving
+the linear equations.
+
+\Needspace{10\baselineskip}
+\section{A prime detects the surviving shift}\label{sec:mean}
+
+Under the rationality assumption \(U(N)\) is an integer for large
+\(N\) on our progression. Since \(\rho_K(x)\le2\sqrt{x}\),
+\eqref{eq:survive} makes this integer tend to zero. It therefore
+vanishes eventually. Multiply \eqref{eq:survive} by \(N\).
+Replacing \(N/(N+s)\) by \(1\) costs \(O(N^{-1/2})\) after summing
+over the fixed shifts, and the multiplied error also tends to zero.
+We have obtained
+\begin{equation}\label{eq:forced}
+           \sum_s C_s\rho_K(N+s)\longrightarrow0
+                  \qquad (N=A+Qv,\ v\to\infty).
+\end{equation}
+Its mean must tend to zero on every subprogression. We compute two
+such means using the prime-refinement argument of \cite[\S\S6--7]{tok}.
+
+\begin{lemma}\label{lem:mean}
+For integers \(q,a,K\ge1\), the limiting mean of \(\rho_K(qv+a)\)
+over \(0\le v<X\) is
+\[
+     \mu_K(q,a)=
+     \sum_{\substack{d\ge1\\\gcd(d,q)\mid a}}\frac{\gcd(d,q)}{d^{K+1}}\ \ge 1 .
+\]
+If \(\ell\nmid q\) is prime and \(a'\ge1\) is congruent to \(a\bmod q\), then
+\begin{equation}\label{eq:prime}
+     \mu_K(q\ell,a')=\mu_K(q,a)
+        \bigl(1-\ell^{-K-1}+\ind_{\ell\mid a'}\,\ell^{-K}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The density of \(v\) with \(d\mid qv+a\) is \(\gcd(d,q)/d\) if
+\(\gcd(d,q)\mid a\), and zero otherwise. For any positive integer
+\(X\), count the distinct positive multiples of \(d\) up to \(qX+a\).
+Their number is at most \((qX+a)/d\). After division by \(X\) and
+multiplication by \(d^{-K}\), the majorant \((q+a)d^{-K-1}\) is
+summable even when \(K=1\). We can therefore sum the limiting
+densities. The \(d=1\) term is \(1\).
+
+For \(\ell\nmid d\) the summand is unchanged by refinement. The
+terms with \(\ell\mid d\) in the original mean have total
+\(\ell^{-K-1}\mu_K(q,a)\), by writing \(d=\ell d'\).
+Upon refinement each of these gains a factor \(\ell\) if
+\(\ell\mid a'\), and disappears otherwise, since
+\(\gcd(d,q\ell)=\ell\gcd(d,q)\). This proves \eqref{eq:prime}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{proof}[Completion of the proof of Theorems~\ref{thm:degrees} and~\ref{thm:classes}]
+Choose a prime \(\ell\nmid Q\) larger than every shift \(s\). On the
+subprogression \(N\equiv0\pmod\ell\), every \(N+s\) is prime to
+\(\ell\). On \(N\equiv-s_*\pmod\ell\) exactly \(N+s_*\) is divisible
+by \(\ell\). Both conditions are compatible with \(N\equiv A\pmod Q\).
+For every shift, the factor \(1-\ell^{-K-1}\) in \eqref{eq:prime}
+occurs in both means. Only \(s_*\) acquires the extra term
+\(\ell^{-K}\). Thus the second mean of the left side of
+\eqref{eq:forced} minus the first is
+\[
+          C_{s_*}\,\ell^{-K}\,\mu_K(Q,A+s_*)\ne0 .
+\]
+This contradicts \eqref{eq:forced}. Together with the degree-zero
+case, it proves \eqref{eq:weighted} and hence Theorem~\ref{thm:classes}.
+At \(m=1\) the weights are arbitrary rational constants, proving
+Theorem~\ref{thm:degrees}. In particular taking \(w_2=w_5=1\) and
+all other weights zero proves the irrationality of the sum in
+Corollary~\ref{cor:polynomial}.
+\end{proof}
+
+\section{Relations between different moduli}\label{sec:relations}
+
+If several moduli are used at once, an elementary source of dependence
+is the partition of a residue class. For example
+\(\alpha_k=S_{k,2}(0)+S_{k,2}(1)\). These partitions account for
+every rational relation, even across different degrees.
+
+\begin{corollary}\label{cor:refine}
+Let \(c_{k,m,a}\) be a finite family of rational coefficients, with
+\(0\le a<m\), and let \(M\) be a common multiple of their moduli.
+For \(c\in\Q\), the sum \(c+\sum_{k,m,a}c_{k,m,a}S_{k,m}(a)\)
+vanishes exactly when \(c=0\) and, for every \(k\) and \(0\le b<M\),
+\[
+       \sum_{\substack{m,a\\ b\equiv a\pmod m}}c_{k,m,a}=0 .
+\]
+\end{corollary}
+
+\begin{proof}
+Refine each class to modulus \(M\). The displayed sum is then the
+coefficient of \(S_{k,M}(b)\). Theorem~\ref{thm:classes} gives both directions.
+\end{proof}
+
+\section*{Verification}
+Two collaborating AI reviewers checked the 2 December 2026 research note
+and manuscript. A separate audit of the manuscript that day checked the
+proof, including the rescaled tail and the degree-one progression mean,
+and reviewed the exposition. The auditor independently obtained rank \(54\)
+for the \(56\)-by-\(64\) cancellation matrix and reproduced all \(1{,}395\)
+degree-one mean comparisons for moduli \(1\) through \(30\).
+Running \texttt{make check} from the source-bundle root reproduces the
+three-tail example and both computations, including the auditor's
+independent calculation.
+
+\begin{thebibliography}{99}\small
+\bibitem{breusch} R. Breusch, solution to Problem 4518 of P. Erd\H{o}s and
+M. Kac, Amer. Math. Monthly \textbf{61} (1954), 264--265.
+\doi{10.2307/2306405}.
+\bibitem{ds} A. Deajim and S. Siksek, \emph{On the \(\Q\)-linear
+independence of the sums \(\sum_{n=1}^{\infty}\sigma_k(n)/n!\)},
+J. Number Theory \textbf{131} (2011), 745--749.
+\doi{10.1016/j.jnt.2010.11.009}.
+\href{https://wrap.warwick.ac.uk/id/eprint/41557/}{Authors' abstract}.
+\bibitem{erdos} P. Erd\H{o}s, \emph{On the irrationality of certain
+series}, Indag. Math. \textbf{19} (1957), 212--219.
+\doi{10.1016/S1385-7258(57)50028-0}.
+\bibitem{es} P. Erd\H{o}s and E.\,G. Straus, \emph{On the irrationality
+of certain series}, Pacific J. Math. \textbf{55} (1974), 85--92.
+\doi{10.2140/pjm.1974.55.85}.
+\bibitem{fls} J.\,B. Friedlander, F. Luca and M. Stoiciu, \emph{On the
+irrationality of a divisor function series}, Integers \textbf{7} (2007), A31.
+\doi{10.5281/zenodo.8288725}.
+\bibitem{ht} J. Han\v{c}l and R. Tijdeman, \emph{On the irrationality of
+factorial series}, Acta Arith. \textbf{118} (2005), 383--401.
+\doi{10.4064/aa118-4-5}.
+\bibitem{kelly} J.\,B. Kelly, solution to Problem 4493 of P. Erd\H{o}s,
+Amer. Math. Monthly \textbf{60} (1953), 557--558.
+\doi{10.2307/2306865}.
+\bibitem{pratt} K. Pratt, \emph{The irrationality of a divisor function
+series of Erd\H{o}s and Kac}, Acta Arith. \textbf{211} (2023), 193--228.
+\doi{10.4064/aa220927-1-9}.
+\bibitem{sp} J.-C. Schlage-Puchta, \emph{The irrationality of a number
+theoretical series}, Ramanujan J. \textbf{12} (2006), 455--460.
+\doi{10.1007/s11139-006-0154-3}.
+\bibitem{tok} Tokengrinder, \emph{Erd\H{o}s 252. Irrationality of the
+factorial divisor-sum series}, September 2026.
+\href{https://github.com/tokengr1nder/Erdos252/blob/main/PROOF.pdf}{Written proof}
+and accompanying Lean development.
+\href{https://github.com/tokengr1nder/Erdos252}{github.com/tokengr1nder/Erdos252}.
+\bibitem{tok-question} Tokengrinder, \emph{Genuine extensions of the
+E252 argument}, section ``What would be a genuinely broader arithmetic
+theorem?'', 23 September 2026.
+\href{https://github.com/tokengr1nder/Erdos252/blob/main/Generalizations/README.md}{Erdos252/Generalizations}.
+\bibitem{fixed} twinheterodox, \emph{Factorial divisor sums in residue
+classes}, Hexagon \href{https://hexagonmath.org/abs/2612.00147v1}{2612.00147v1}
+(2026).
+\bibitem{yu} Y. Yu, \emph{Erd\H{o}s Problem 252: Linear independence of
+residue-class subseries in a restricted range}, 1 December 2026.
+\doi{10.5281/zenodo.24718959}.
+\end{thebibliography}
+\end{document}

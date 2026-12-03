@@ -1,0 +1,28 @@
+python3 -B checks/check_examples.py
+Parity 0, N = 7452 mod 22050, signed difference of means / zeta(2) = 768/77.
+Parity 1, N = 18477 mod 22050, signed difference of means / zeta(2) = -2304/385.
+2,178 exact congruence densities; six exact two-term factorial-tail comparisons.
+Degrees 2 and 5: 1,048,576 distinct terminal shifts; at most 983,040 equations.
+python3 -B checks/check_kernel.py
+56 equations, 64 vertices, rank 54, nullity 10
+64 isolated top shifts; recovered an integer vector with 53 nonzero entries
+Exact cancellations, final coefficient, and both CRT parity checks passed.
+python3 -B checks/check_progression_means.py
+m=1: p = [49, 73, 97] ; primitive u = [-403617, 879305, -525819] ; fresh prime = 149
+465 residue classes; 1395 isolated mean differences;
+53 composite multiplier occurrences; 14 with a repeated prime factor.
+K = 1 has 3 distinct terminal digit sums.
+K = 2 has 64 distinct terminal digit sums.
+K = 3 has 4913 distinct terminal digit sums.
+python3 -B checks/check_degree_one.py
+K=1, m=4: primitive common kernel [1964272310, -1710872625, -514040832]; isolated shifts [386, 482, 578].
+All three exact changes of the normalized mean are nonzero and have the predicted value.
+6240 complete-period counts agree, including noncoprime residues.
+python3 -B checks/independent_checks.py
+Tail expansion: 45 truncated polynomial identities through h=8.
+Divisor densities: 8,554 exact period counts.
+Worked example: parity 0, signed mean gap/zeta(2) = 768/77.
+Worked example: parity 1, signed mean gap/zeta(2) = -2304/385.
+Degree-one family: 1,395 exact isolated mean differences; 0 corresponding zero kernel coefficients.
+56 x 64 matrix: rank 54 modulo 1,000,003; two independent exact row relations give rational rank 54 and nullity 10.
+Degree-two example: 64 positive isolated terminal shifts and pairwise coprime dilations.
