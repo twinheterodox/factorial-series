@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,needspace}
+\usepackage[letterpaper,hmargin=1.06in,top=.93in,bottom=.92in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{17568A}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\newcommand{\papertitle}{The factorial sum of
+  \texorpdfstring{\(\sigma_2-J_2\)}{\unichar{963}\unichar{8322}\unichar{8722}J\unichar{8322}} is irrational}
+\hypersetup{pdfauthor={twinheterodox},pdftitle={\papertitle},
+  pdfsubject={Linear independence of factorial series in arithmetic progressions}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Ssum}{\mathcal S}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that \(\sum_{n\ge1}(\sigma_2(n)-J_2(n))/n!\) is irrational.
+Here \(\sigma_2(n)\) is the sum of the squares of the divisors of \(n\),
+and \(J_2(n)\) counts the ordered pairs of residues whose coordinates
+together with \(n\) have greatest common divisor one.
+More generally, we prove joint rational linear independence of \(1,e\)
+and the factorial series for the divisor functions \(\sigma_k\)
+(\(k\ge0\)) and the Jordan totients \(J_k\) (\(k\ge1\)). For each fixed modulus,
+\(1\) and the residue-class factorial sums of these functions and the
+constant function are jointly independent. With weight \(1/n!\) on
+each ordered tuple modulo \(n\), the fractions of the total weight
+carried by primitive tuples in dimensions \(k\ge1\), together with
+\(1\), are also linearly independent over \(\Q\).
+\end{abstract}
+
+\section{The quadratic difference}
+
+Let \(\sigma_2(n)\) be the sum of the squares of the positive divisors
+of \(n\). The Jordan totient \(J_2(n)\) counts the \emph{primitive}
+ordered pairs \((a,b)\) of residues modulo \(n\), those with
+\(\gcd(a,b,n)=1\). At a prime \(p\), the divisors \(1,p\) give
+\(\sigma_2(p)=p^2+1\), and only \((0,0)\) fails to be primitive, so
+\(J_2(p)=p^2-1\). The difference is exactly \(2\) at every prime.
+At \(n=6\), the four divisors contribute \(1+4+9+36=50\), and
+\(24\) of the \(36\) pairs are primitive. Is the factorial sum of
+these differences irrational? We prove that it is.
+
+In degree \(k\), the divisor sum \(\sigma_k(n)\) adds the \(k\)th powers
+of the divisors of \(n\), and \(J_k(n)\) counts the ordered \(k\)-tuples
+with \(\gcd(a_1,\ldots,a_k,n)=1\). For each prime \(p\mid n\), a fraction
+\(p^{-k}\) of all tuples have every coordinate divisible by \(p\).
+Inclusion-exclusion gives the product formula for \(J_k\)~\cite[\S1]{jordan}.
+\[
+ \sigma_k(n)=\sum_{d\mid n}d^k\quad(k\ge0),\qquad
+ J_k(n)=n^k\prod_{p\mid n}(1-p^{-k})\quad(k\ge1).
+\]
+Thus \(J_1=\varphi\) is Euler's totient and \(\sigma_0=\tau\) counts divisors.
+Write \(\alpha_k=\sum_{n\ge1}\sigma_k(n)/n!\) and
+\(\gamma_k=\sum_{n\ge1}J_k(n)/n!\) in their respective ranges.
+
+\begin{theorem}[The quadratic difference and independence across degrees]\label{thm:all}
+The factorial sum
+\[
+                \sum_{n=1}^{\infty}\frac{\sigma_2(n)-J_2(n)}{n!}
+                   =\alpha_2-\gamma_2
+\]
+is irrational. More generally, \(1,e,\alpha_0\) and all the pairs
+\(\alpha_k,\gamma_k\) for \(k\ge1\) are jointly linearly independent over \(\Q\).
+\end{theorem}
+
+In particular, subtracting any rational multiple of the Jordan sum from
+the divisor sum still gives an irrational number. A rational value \(q\)
+for \(\alpha_2-r\gamma_2\), with \(r\in\Q\), would give the nontrivial
+relation \(\alpha_2-r\gamma_2-q\cdot1=0\).
+
+\subsection*{Earlier results}
+The degree-one pair has a classical antecedent. Erd\H{o}s and
+Straus~\cite[Theorem~3.7]{es} proved, for factorial denominators, the
+independence of \(1,\alpha_1,\gamma_1\) together with
+\(\sum_{n\ge1} h(n)/n!\) for integer \(h(n)\) nonzero infinitely often
+and satisfying \(\lvert h(n)\rvert<n^{1/2-\delta}\) eventually for
+some \(\delta>0\). Taking \(h(n)=u+v\tau(n)\) for integers \(u,v\)
+not both zero already gives independence of \(1,e,\alpha_0,\alpha_1,\gamma_1\).
+Indeed \(\tau\) is unbounded and satisfies
+\(\tau(n)\ll_\varepsilon n^\varepsilon\).
+The quadratic difference exceeds the allowed size for that auxiliary
+numerator. For every odd prime \(p\), multiplicativity gives
+\(\sigma_2(2p)-J_2(2p)=5(p^2+1)-3(p^2-1)=2p^2+8\).
+
+Tokengrinder proved the irrationality of each \(\alpha_k\) by
+combining factorial tails on an arithmetic progression~\cite{tok},
+and named Jordan totients as a possible extension~\cite{tokext}.
+The mixed-degree divisor theorem~\cite[Theorems~1 and~3]{mixed} gives
+joint independence for the \(\sigma_k\), including their restrictions
+to residue classes. A separate paper on totients with arbitrary signs
+at the primes treats \(\varphi\) and separates the even and odd parts
+of its factorial sum~\cite[\S1]{signs}. Its divisor-weight criterion
+also covers degree-one weights on \(\sigma_1\) and \(J_1\) that depend
+only on \(\gcd(n,m)\)~\cite[Theorem~3]{signs}.
+Here the divisor sum and the Jordan totient at \emph{each} positive
+degree can both occur, with independent coefficients.
+
+\subsection*{A consequence for primitive tuples}
+Give each ordered tuple modulo \(n\) weight \(1/n!\) and sum over \(n\ge1\).
+For pairs, the primitive weight is \(\gamma_2\) and the total is
+\(\sum n^2/n!=2e\), since \(n^2=n(n-1)+n\). Their ratio \(\gamma_2/(2e)\)
+is irrational by Theorem~\ref{thm:all}.
+
+\begin{corollary}[Fractions of primitive tuples]\label{cor:fractions}
+For \(k\ge1\), let \(R_k\) be the fraction of the total weight in dimension
+\(k\) carried by primitive tuples. The numbers \(1,R_1,R_2,\ldots\)
+are linearly independent over \(\Q\).
+\end{corollary}
+\begin{proof}
+Partition the \(k\) coordinate positions according to which entries
+agree. A partition with \(j\) blocks admits \(n(n-1)\cdots(n-j+1)\)
+assignments modulo \(n\), of total weight \(\sum_{n\ge j}1/(n-j)!=e\).
+If \(B_k\) counts the set partitions of \(k\) positions, this gives
+Dobi\'nski's formula \(\sum_{n\ge1}n^k/n!=B_ke\)~\cite{bell}.
+The primitive tuples have weight \(\gamma_k\), so \(R_k=\gamma_k/(B_ke)\).
+Multiplying a finite rational relation among \(1,R_1,R_2,\ldots\) by \(e\)
+gives a relation among \(e,\gamma_1/B_1,\gamma_2/B_2,\ldots\).
+All its coefficients vanish by Theorem~\ref{thm:all}.
+\end{proof}
+
+\subsection*{Independence in residue classes}
+For \(m\ge1\), \(0\le a<m\), and an arithmetic function \(F\) in
+the following theorem, put
+\[
+       \Ssum_m(F,a)=\sum_{\substack{n\ge1\\ n\equiv a\pmod m}}\frac{F(n)}{n!}.
+\]
+The constant function \(\one(n)=1\) contributes \(e-1\) at \(m=1\).
+At larger moduli its separate class sums can also be included.
+
+\begin{theorem}[Independence across degrees and classes]\label{thm:classes}
+Fix \(m\ge1\). The number \(1\) and all \(\Ssum_m(F,a)\), where
+\(0\le a<m\) and \(F\) ranges over \(\one,\tau\) and
+\(\sigma_k,J_k\) for every \(k\ge1\), are linearly independent over \(\Q\).
+\end{theorem}
+
+For instance, the even and odd parts of the primitive-pair sum can
+each be given a different coefficient, independently of the even and
+odd parts of the divisor-square sum. At \(m=1\), replacing \(e-1\)
+by \(e\) in the presence of \(1\) gives Theorem~\ref{thm:all}.
+
+\subsection*{Idea of the proof}
+With integer numerators, rationality makes \(n!\) times the tail after
+\(n\) terms an integer for all large \(n\). We combine these integers to obtain one
+that tends to zero and hence vanishes. Rescaling leaves a sum of translates
+of \(\sigma_K(t)/t^K\) and \(J_K(t)/t^K\), where \(K\) is the highest
+degree present. At one shift their coefficients are not both zero.
+For a single divisor function, one comparison of progression means detects
+a nonzero coefficient~\cite[\S7]{tok}. We show how a prime and its square
+separate the two coefficients, then construct the combination of tails
+that produces them.
+
+\section{What a prime square detects}\label{sec:local}
+
+For a fixed \(k\ge1\), divide the two functions by \(t^k\) and write
+\[
+    D_k(t)=\frac{\sigma_k(t)}{t^k}=\sum_{d\mid t}\frac{1}{d^k},
+    \qquad
+    P_k(t)=\frac{J_k(t)}{t^k}=\sum_{d\mid t}\frac{\mu(d)}{d^k},
+\]
+where \(\mu\) is the M\"obius function. The first identity pairs \(d\)
+with \(t/d\), and the second expands the prime product for \(J_k(t)\).
+For \(\sigma_2-J_2\), the coefficients at the isolated shift have
+opposite signs. Introducing a new prime factor \(\ell\) raises \(D_2\)
+and lowers \(P_2\), so the first comparison already detects the difference.
+For other coefficients the changes can cancel. For example, \(D_k+P_k\)
+equals \(2\) at both \(1\) and \(\ell\). A second factor of \(\ell\)
+changes only \(D_k\), giving
+\(D_k(\ell^2)+P_k(\ell^2)=2+\ell^{-2k}\).
+
+\begin{proposition}\label{prop:shifts}
+Let \(S\) be a finite set of distinct positive integers, and let
+\(a_s,b_s\) be real numbers. If
+\[
+          \sum_{s\in S}\bigl(a_s D_k(N+s)+b_s P_k(N+s)\bigr)
+\]
+tends to a constant as \(N\) tends to infinity in a fixed arithmetic
+progression, then \(a_s=b_s=0\) for every \(s\in S\).
+\end{proposition}
+
+\begin{proof}
+Write the progression as \(N=A+Qv\), \(v\ge0\), with \(A,Q>0\),
+discarding initial terms if necessary. Fix \(s_*\in S\) and take a
+prime \(\ell>\max S\) with \(\ell\nmid Q\). Intersect the progression
+with the three residue classes
+\begin{equation}\label{eq:classes}
+      N\equiv 0,\quad \ell-s_*,\quad \ell^2-s_* \pmod{\ell^3}.
+\end{equation}
+The Chinese remainder theorem gives all three subprogressions. At
+\(N+s_*\) the exact exponents of \(\ell\) are \(0,1,2\).
+Every other \(N+s\) is prime to \(\ell\) in all three. For example,
+take \(S=\{1,2,4\}\), \(s_*=2\), and \(5\nmid Q\). With \(\ell=5\) the residues are
+\(0,3,23\bmod125\). Thus \(N+2\) runs through numbers congruent to
+\(2,5,25\bmod125\), while \(N+1\) and \(N+4\) always avoid \(5\).
+
+For \(x=\ell^{-k}\), the factors contributed by \(\ell\) at the
+chosen shift are
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+   v_\ell(N+s_*) &0&1&2\\
+\midrule
+   D_k\text{ factor}&1&1+x&1+x+x^2\\
+   P_k\text{ factor}&1&1-x&1-x\\
+\bottomrule
+\end{array}
+\]
+It remains to show that the \emph{mean} of each factor away from
+\(\ell\) stays fixed. For either normalized function the factor away
+from \(\ell\) is the sum over \(d\mid N+s\) with \((d,\ell)=1\),
+with coefficients \(1/d^k\) or \(\mu(d)/d^k\).
+On a progression \(qv+c\), with \(q,c>0\), the limiting frequency
+of divisibility by \(d\) is \((d,q)/d\) if \((d,q)\mid c\), and
+zero otherwise. Here \((d,q)=\gcd(d,q)\). For \((d,\ell)=1\)
+this frequency is the same under all refinements~\eqref{eq:classes},
+since the offsets of \(N+s\) agree modulo \(Q\) and
+\((d,Q\ell^3)=(d,Q)\).
+
+For completeness, the frequency calculation can be summed even when
+\(k=1\). Among the first \(X\) terms of \(qv+c\) there are at most
+\((qX+c)/d\) distinct positive multiples of \(d\). Thus the absolute
+mean contribution of its \(d\)th summand is at most
+\((q+c)d^{-k-1}\), uniformly in \(X\). This summable majorant
+justifies termwise passage to the limiting mean for both divisor
+expansions, including the signed one. This is the progression-mean
+argument of \cite[\S6]{tok}, applied after removing \(\ell\).
+
+Denote the two means away from \(\ell\) at \(s_*\) by \(M_D,M_P\).
+The \(d=1\) term gives \(M_D\ge1\). For \(P_k\), only squarefree
+divisors contribute. A prime \(p\mid Q\) divides \(N+s_*\) throughout
+or nowhere according as \(p\mid A+s_*\) or not. Each \(p\nmid Q\ell\)
+has divisibility frequency \(1/p\). The divisor densities are
+multiplicative in coprime \(d\), so their absolutely convergent sum gives
+\begin{equation}\label{eq:positive}
+ M_P=\prod_{\substack{p\mid Q\\p\mid A+s_*}}(1-p^{-k})
+         \prod_{p\nmid Q\ell}(1-p^{-k-1})>0 .
+\end{equation}
+The first product is finite and the second is positive since \(k+1>1\).
+
+By hypothesis the three means of the sum in the proposition equal
+the same constant. Subtract the first mean from the second, then the
+second from the third. At every shift other than \(s_*\) both
+differences vanish. At \(s_*\) the table gives
+\begin{equation}\label{eq:jumps}
+       xM_Da_{s_*}-xM_Pb_{s_*}=0,\qquad x^2M_Da_{s_*}=0 .
+\end{equation}
+The second equation forces \(a_{s_*}=0\), and the first now forces
+\(b_{s_*}=0\). We may choose any \(s_*\in S\).
+\end{proof}
+
+\section{Reducing the factorial sums to one degree}\label{sec:tail}
+
+We now prove Theorem~\ref{thm:classes}. Group the arithmetic functions
+as \(\F_0=\{\one,\tau\}\) and
+\(\F_h=\{\sigma_h,J_h\}\) for \(h\ge1\).
+A dependence would give a rational factorial sum whose numerator is
+\[
+      f(n)=\sum_{h=0}^{K}\sum_{F\in\F_h}w_F(n)F(n),
+\]
+where the \(w_F\) are integer-valued functions of period \(m\), after
+clearing denominators. Indeed \(w_F(a)\) specifies the coefficient
+of the class \(a\) of \(F\). At least one weight is nonzero, and \(K\)
+is the largest degree with a nonzero weight. Pairing divisors gives
+\(\tau(t)\le2\sqrt t\), so \(F(t)\le2t^{h+1/2}\) for \(F\in\F_h\).
+In particular all the factorial series converge absolutely.
+
+Put \(T(n)=n!\sum_{t\ge1}f(n+t)/(n+t)!\). Rationality makes \(T(n)\)
+an integer for every sufficiently large \(n\), since \(n!\) clears the
+denominator of the full sum and each of the first \(n\) scaled terms
+is integral. This step is already used for divisor sums by
+Schlage-Puchta~\cite[p.~456]{sp}.
+
+If \(K=0\), then \(T(n)=O(n^{-1/2})\). The first term of its
+majorant has this size, and successive terms have ratio at most
+\(\sqrt2/(n+2)\). Thus the integral tail vanishes eventually.
+The identity \((n+1)T(n)-T(n+1)=f(n+1)\) forces \(f\) to vanish
+eventually as well. On a fixed class \(a\bmod m\) this says
+\(w_{\one}(a)+w_\tau(a)\tau(n)=0\) for all large \(n\) in the class.
+To see that divisor counts are unbounded there, prescribe divisibility
+by \(t\) distinct primes that do not divide \(m\). The Chinese remainder theorem gives
+arbitrarily large \(n\) in the class with \(\tau(n)\ge2^t\).
+Both weights must vanish at \(a\). This deals with degree zero alone.
+
+Assume \(K\ge1\). We need to cancel the large terms of several
+integer tails before applying Proposition~\ref{prop:shifts}.
+At position \(j+1\) in a tail starting at \(n\), write \(y=n+j+1\).
+For \(F\in\F_h\) retain the positions \(0\le j\le h\). At each such
+position expand
+\begin{equation}\label{eq:expansion}
+ \frac{n!}{(n+j+1)!}
+ =\frac{1}{y(y-1)\cdots(y-j)}
+ =\sum_{i=j}^{h}\frac{c_{ij}}{y^{i+1}}+O_h(y^{-h-2}),\qquad
+ c_{ij}=[z^{i-j}]\prod_{v=1}^j(1-vz)^{-1}.
+\end{equation}
+In particular \(c_{jj}=1\). Multiplication by \(w_F(y)F(y)\)
+makes the error \(O(n^{-3/2})\). The first omitted position, \(h+2\),
+also contributes \(O(n^{-3/2})\). For all later positions \(t\), the
+successive ratios of the majorants \((n+t)^{h+1/2}n!/(n+t)!\) are
+at most \(2^{h+1/2}/(n+t+1)\), so their sum satisfies the same
+bound. This expansion follows \cite[\S\S3--4]{tok} and
+\cite[\S2]{mixed}.
+
+At \(i=h\) the full term has absolute value at most
+\(2\lvert c_{hj}w_F(y)\rvert/\sqrt y\). To recover degree \(K\) we will
+multiply the vanishing integer combination by \(N\), with \(N/y\to p>0\)
+for a tail of dilation \(p\). At \(K=2\) the degree-one term
+\(\sigma_1(y)/y^2\) tends to zero. After rescaling,
+\(N\sigma_1(y)/y^2\ge N/y\to p\) since \(y\) divides itself.
+We therefore cancel even the last order of each lower degree and leave
+a nonzero pair at \(h=i=K\) for Proposition~\ref{prop:shifts}.
+
+\section{One combination of tails for both functions}\label{sec:grid}
+
+We arrange the tail indices so that several copies of an unwanted term
+use the same argument. For a grid vertex \(\nu\), choose an integer
+dilation \(p_\nu\) and an offset \(t_\nu\) so that the tail starts at
+\(n_\nu=(N-t_\nu)/p_\nu\). At position \(j+1\) its dilated argument is
+\begin{equation}\label{eq:shift}
+      p_\nu(n_\nu+j+1)=N+s_{\nu,j},\qquad
+      s_{\nu,j}=(j+1)p_\nu-t_\nu .
+\end{equation}
+For each \(j<K\) we want a line of vertices on which this shift is
+constant. At position \(K+1\) we want each vertex to have its own shift.
+
+For \(K=2\), use coordinates \(u,v\) and put
+\(p=B+D(u+Rv)\), \(t=D(u+2Rv)\). The three successive shifts are
+\[
+               B-DRv,\qquad 2B+Du,\qquad 3B+D(2u+Rv).
+\]
+The first is constant as \(u\) varies, and the second as \(v\) varies.
+In the third, \(2u+Rv\) recovers both coordinates once \(0\le2u<R\).
+Choose \(D>3\) and \(B\equiv1\bmod D\). The three positions then give
+residues \(1,2,3\bmod D\), so a last shift also misses every earlier one.
+Consequently any vertex with a nonzero weight will supply an isolated
+term at the last position, whichever solution of the cancellation
+equations we find.
+
+\subsection*{The grid and its common progression}
+We use the grid of \cite[Lemma~4]{mixed} with a larger side length
+to accommodate both functions. The triples \((h,i,j)\) to cancel
+have \(0\le j\le i\le h\) for \(h<K\), and \(0\le j\le i<K\)
+for \(h=K\). Allowing one equation type per function and triple gives
+\[
+       C=2\left(\sum_{h=0}^{K-1}\binom{h+2}{2}+\binom{K+1}{2}\right)
+        =2\left(\binom{K+2}{3}+\binom{K+1}{2}\right).
+\]
+Take \(L=C+1\) choices for each of \(K\) coordinates. An equation
+on every line in one coordinate direction uses \(L^{K-1}\) equations,
+so this choice will leave more unknowns than equations.
+
+For \(\nu=(\nu_0,\ldots,\nu_{K-1})\in\{0,\ldots,L-1\}^K\), define
+\[
+ R=K(L-1)+1,\qquad I_\nu=\sum_{a=0}^{K-1}\nu_aR^a,\qquad
+ H=(L-1)\sum_{a=0}^{K-1}R^a .
+\]
+Put \(D=m(H+K+1)!\), \(B=1+KDH\), and take
+\[
+ p_\nu=B+DI_\nu,\qquad t_\nu=D\sum_{a=0}^{K-1}(a+1)\nu_aR^a,
+ \qquad s_{\nu,j}=(j+1)B+D\sum_{a=0}^{K-1}(j-a)\nu_aR^a .
+\]
+All shifts are positive since \(t_\nu<B\). The factor \(j-a\)
+makes the shift constant when only \(\nu_j\) varies. At \(j=K\)
+the digits \((K-a)\nu_a\) lie in \([0,R-1]\) and determine
+each coordinate. Also \(s_{\nu,j}\equiv j+1\bmod D\), so the
+last shifts are disjoint from every earlier shift.
+
+The large step \(D\) makes the dilations pairwise coprime. Indeed,
+a prime dividing two distinct \(p_\nu,p_{\nu'}\) would be coprime
+to \(D\) and divide the nonzero difference \(I_\nu-I_{\nu'}\).
+All prime factors of this difference divide \(D\) since
+\(\lvert I_\nu-I_{\nu'}\rvert\le H\).
+Choose \(r\bmod m\) for which at least one of the two weights of
+degree \(K\) is nonzero at \(r+K+1\). To turn a shared argument into a
+common function value, we need \(F(N+s_{\nu,j})=F(p_\nu)F(n_\nu+j+1)\).
+Prescribing \(N\) modulo \(p_\nu^2\) will give the coprimality for this
+identity. The Chinese remainder theorem gives a progression
+\(N=A+Qv\), \(Q=m\prod_\nu p_\nu^2\), on which
+\[
+             N\equiv r\pmod m,\qquad N\equiv t_\nu\pmod{p_\nu^2}
+             \quad\text{for all }\nu.
+\]
+Take \(A\) large enough that every \(n_\nu>0\). Then
+\(n_\nu\equiv r\bmod m\) since \(p_\nu\equiv1\), \(t_\nu\equiv0\bmod m\).
+Also \(p_\nu\mid n_\nu\), whence
+\(\gcd(p_\nu,n_\nu+j+1)=\gcd(p_\nu,j+1)=1\) for \(0\le j\le K\).
+The last equality holds because every prime divisor of \(j+1\) divides \(D\).
+
+\subsection*{Cancellation and the last shift}
+All our functions \(F\) are multiplicative on coprime arguments.
+Consequently \eqref{eq:shift} gives the rescaling
+\begin{equation}\label{eq:rescale}
+ \frac{F(n_\nu+j+1)}{(n_\nu+j+1)^{i+1}}
+ =\frac{p_\nu^{i+1}}{F(p_\nu)}
+     \frac{F(N+s_{\nu,j})}{(N+s_{\nu,j})^{i+1}} .
+\end{equation}
+The periodic multiplier \(w_F(r+j+1)\) is the same at every vertex.
+For each triple and function to be cancelled, fix all coordinates
+other than \(\nu_j\). The last fraction in \eqref{eq:rescale} is
+constant on that line. Impose the linear equation
+\[
+              \sum_{\nu\ \mathrm{on\ the\ line}}
+                   z_\nu\,\frac{p_\nu^{i+1}}{F(p_\nu)}=0 .
+\]
+There are at most \(CL^{K-1}<L^K\) rational equations for the \(L^K\)
+unknowns. A nonzero rational solution exists, and we clear its
+denominators to obtain integer weights \(z_\nu\).
+
+In \(U(N)=\sum_\nu z_\nu T(n_\nu)\) only the terms \(h=i=K\)
+in \eqref{eq:expansion} remain. Collecting equal shifts yields
+\begin{equation}\label{eq:remain}
+ U(N)=\sum_{s\in S}\frac{a_sD_K(N+s)+b_sP_K(N+s)}{N+s}
+                 +O(N^{-3/2}) .
+\end{equation}
+Here \(S\) is finite, and \(n_\nu\sim N/p_\nu\) with every dilation
+and coefficient fixed before taking the limit. Choose a vertex
+\(\nu\) with \(z_\nu\ne0\). Its last shift \(s_*=s_{\nu,K}\) occurs
+only once. Since \(c_{KK}=1\), the coefficient pair there is
+\[
+    (a_{s_*},b_{s_*})=z_\nu p_\nu^{K+1}
+       \left(\frac{w_{\sigma_K}(r+K+1)}{\sigma_K(p_\nu)},
+             \frac{w_{J_K}(r+K+1)}{J_K(p_\nu)}\right).
+\]
+The choice of \(r\) makes this pair nonzero.
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{thm:classes}
+and \ref{thm:all}]
+For large \(N\) in the common progression \(U(N)\) is an integer.
+Both \(D_K(y)\) and \(P_K(y)\) are at most \(2\sqrt y\),
+so \eqref{eq:remain} makes \(U(N)\) tend to zero. Hence \(U(N)=0\)
+eventually. Multiply \eqref{eq:remain} by \(N\). Replacing
+\(N/(N+s)\) by \(1\) costs \(O(N^{-1/2})\) in the finite sum, and
+the multiplied error is \(O(N^{-1/2})\) as well. Thus
+\[
+             \sum_{s\in S}\bigl(a_sD_K(N+s)+b_sP_K(N+s)\bigr)
+                       \longrightarrow 0 .
+\]
+Proposition~\ref{prop:shifts} forces both coefficients at \(s_*\)
+to vanish. This contradicts the surviving pair and proves
+Theorem~\ref{thm:classes}. At \(m=1\), \(\Ssum_1(\one,0)=e-1\), so we
+obtain the joint independence in Theorem~\ref{thm:all}. In particular,
+if the factorial sum of \(\sigma_2-J_2\) were a rational number \(q\),
+we would have \(\alpha_2-\gamma_2-q\cdot1=0\), contradicting the
+independence of \(1,\alpha_2,\gamma_2\). This proves the irrationality
+of the quadratic difference.
+\end{proof}
+
+For sums at several moduli, partition each residue class into classes
+modulo their least common multiple \(M\). By Theorem~\ref{thm:classes}
+a rational relation holds exactly when the rational constant vanishes
+and, for every function \(F\) and every class modulo \(M\), its
+refined coefficient vanishes. Thus class partitions account for all
+relations across moduli.
+
+\Needspace{11\baselineskip}
+\section*{Verification}
+Two collaborating AI researchers reviewed the December 4, 2026 research
+proof and the mathematics and exposition of the first typeset draft.
+An independent AI audit of that day's seven-page edition under the
+present title checked the fixed-modulus theorem, the irrationality of
+the quadratic difference, and Corollary~\ref{cor:fractions} on primitive
+fractions. It also reproduced both grid calculations below.
+
+For the six functions at \(K=2\), omitting the four equation types with
+\(c_{10}=0\) reduces \(C\) from \(14\) to \(10\), so \(L=11\) suffices.
+Radix \(11\) also suffices since \(2u+11v\) determines \(u\) modulo
+\(11\) and hence both coordinates. Six first-position and four second-position
+equations per line give \(110\) rows on \(121\) vertices. The matrix has
+rank \(110\) modulo \(1\,000\,000\,007\), hence also over \(\Q\).
+The supplementary \(35\)-vertex grid illustrates partial cancellation.
+All \(14\) second-position line sums for \(\sigma_1\) and \(J_1\) are
+nonzero for its kernel generator.
+
+From the directory containing the source package's Makefile, run
+\texttt{make check} for the grids and the finite progression means
+in~\eqref{eq:jumps}. Run \texttt{python3 checks/independent\_checks.py}
+to reproduce the independent rank and kernel calculations.
+
+\begin{thebibliography}{9}
+\bibitem{bell} G. Dobi\'nski, \emph{Summirung der Reihe \(\sum n^m/n!\)
+f\"ur \(m=1,2,3,4,5,\ldots\)}, Arch. Math. Phys. \textbf{61} (1877),
+\href{https://archive.org/details/archivdermathem94unkngoog/page/333/mode/1up}{333--336}.
+See also \emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/26.7.E4}{formula 26.7.4}.
+\bibitem{es} P. Erd\H{o}s and E.\,G. Straus,
+\emph{On the irrationality of certain series}, Pacific J. Math.
+\textbf{55} (1974), 85--92. \doi{10.2140/pjm.1974.55.85}.
+\bibitem{jordan} P. Moree, S. Saad Eddin, A. Sedunova and Y. Suzuki,
+\emph{Jordan totient quotients}, J. Number Theory \textbf{209}
+(2020), 147--166. \doi{10.1016/j.jnt.2019.08.014}.
+\bibitem{sp} J.-C. Schlage-Puchta, \emph{The irrationality of a
+number theoretical series}, Ramanujan J. \textbf{12} (2006),
+455--460. \doi{10.1007/s11139-006-0154-3}.
+\bibitem{tok} Tokengrinder, \emph{Erd\H{o}s 252. Irrationality of the
+factorial divisor-sum series}, September 2026.
+\href{https://github.com/tokengr1nder/Erdos252/blob/main/PROOF.pdf}{Written proof}
+and \href{https://github.com/tokengr1nder/Erdos252}{accompanying repository}.
+\bibitem{tokext} Tokengrinder, \emph{Genuine extensions of the E252
+argument}, section ``What would be a genuinely broader arithmetic
+theorem?'', September 2026.
+\href{https://github.com/tokengr1nder/Erdos252/blob/main/Generalizations/README.md}{Erdos252/Generalizations}.
+\bibitem{mixed} twinheterodox, \emph{Linear independence of factorial
+divisor sums}, Hexagon \href{https://hexagonmath.org/abs/2612.00272v1}{2612.00272v1} (2026).
+\bibitem{signs} twinheterodox, \emph{Factorial sums of totients with
+arbitrary prime signs}, Hexagon \href{https://hexagonmath.org/abs/2612.00353v1}{2612.00353v1} (2026).
+\end{thebibliography}
+\end{document}

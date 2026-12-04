@@ -1,0 +1,8 @@
+Primitive-pair counts for 1 through 25, and Bell factors for k=1 through 9, verified.
+Reproduced 180 finite triples by enumeration and by divisor-density sums.
+Supplementary 34 by 35 example: minor omitting first column 423522710 modulo 1000000007.
+Its primitive kernel has 34 nonzero entries and a 462-digit maximum magnitude. Last shift 194379; normalized multipliers 272009621685257/4198132850, 272009621685257/4198132848.
+Smaller example leaves 14 of 14 degree-one second-position line sums nonzero.
+All six functions: 110 by 121; ranks 110 mod 1000000007 and over Q.
+Row blocks {0: 66, 1: 44}; pivot minor 894002740 modulo 1000000007 in this row order; first free vertex (9, 7).
+All three refinements preserve every CRT constraint and isolate the chosen last shift.
