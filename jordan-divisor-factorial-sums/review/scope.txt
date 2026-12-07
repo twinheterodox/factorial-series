@@ -1,0 +1,50 @@
+The factorial sum of σ₂−J₂ is irrational
+Review of the 4 December 2026 manuscript
+
+Two collaborating AI researchers checked the written research proof
+separately. Both followed the propagation of the periodic weights, the
+cancellation across degrees, and the survival of a coefficient at the last
+shift. One independently derived the two changes of the progression mean,
+including their nonzero determinant at degree one, where the Möbius
+expansion needs a summable majorant.
+
+The first typeset draft stated the irrationality of the primitive
+fraction in every dimension. One reviewer compared that draft with the
+research proof and also checked the stronger joint independence of the
+fractions. The other read the introduction without the abstract and
+followed the worked prime-square and degree-two grid examples in order.
+The saved exposition report covers this first typeset draft. Both
+reviewers identified the Taylor coefficient needed in the bound after
+equation (4).
+
+A separate independent AI audit examined the seven-page revision dated
+4 December in which the joint independence of the fractions is numbered
+Corollary 2. The coefficient already appears in that edition. The audit
+covered Theorems 1 and 3, Corollary 2, Proposition 4, and the classification
+by refinement across moduli. It checked the degree-one progression mean,
+the survival of a nonzero pair at the final shift in every degree, and
+the historical comparisons. It also reproduced the reviewed PDF from
+source. Historical priority was outside its scope.
+
+The auditor reconstructed the 110-by-121 matrix for the six-function
+example and found a nonzero maximal minor modulo 1,000,000,007. For the
+34-by-35 example, the auditor computed its one-dimensional kernel over
+the rationals. All fourteen unconstrained degree-one line sums at the
+second position are nonzero for a generator. The larger example imposes
+those cancellations.
+
+The subsequent editorial revision gives a degree-one example after
+equation (4) to explain the rescaling and describes both computations in
+the verification section. The edition titled “The factorial sum of
+σ₂−J₂ is irrational” leads with the quadratic difference, states it
+in Theorem 1, and closes the proof with its deduction from the
+independence of 1, α₂, and γ₂. The earlier reviews concerned editions
+titled “Jordan totients and divisor sums in factorial series.”
+
+The final independent AI audit of December 4 examined the mathematics
+and exposition of the seven-page edition under the present title. It
+confirmed the quadratic difference and the primitive-tuple corollary,
+reproduced the rank of 110, and found all fourteen unconstrained line
+sums in the smaller grid to be nonzero. The subsequent clarification
+in Section 2 explains why the first prime comparison already detects
+the quadratic difference. README.txt gives the verification commands.

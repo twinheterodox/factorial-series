@@ -1,0 +1,13 @@
+{
+  "title": "Linear independence of factorial divisor sums",
+  "author": "twinheterodox",
+  "edition": "2 December 2026, fixed-modulus wording clarified after the final audit",
+  "source": "paper/mixed-factorial-divisor-sums.tex",
+  "output": "output/pdf/mixed-factorial-divisor-sums.pdf",
+  "pages": 8,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "build": "Two pdfLaTeX passes via make. A clean build reproduced the reader PDF byte for byte.",
+  "verification": "All five exact-arithmetic programs passed in a clean copy. The independent checker's output matched the audit record byte for byte. The proof and exposition reviews are described in review/scope.txt.",
+  "python_tested": "3.14.4",
+  "sympy_tested": "1.14.0"
+}

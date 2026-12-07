@@ -1,0 +1,10 @@
+Mixed degrees 0,1,2: 110 x 121 matrix; rank 110 mod 1000000007 and over Q.
+The lifted rational kernel has a unit at vertex (9, 7).
+Exact CRT verified at all vertices, all three tail positions and all three valuations.
+Exact finite-kernel means: 180 triples of progressions, in degrees 1 through 5.
+At the target the second jump detects every tested mixture canceling the first jump.
+Direct counts of primitive residue pairs agree with J₂ for n=1,...,25.
+34 equations, 35 unknowns; minor modulo 1000000007 = 423522710.
+Primitive integer kernel: 34 nonzero weights, maximum magnitude has 462 digits.
+Normalized top shift 194379 has multipliers 272009621685257/4198132850, 272009621685257/4198132848.
+Both parities and all three valuation classes verified, refined period has 365 digits.

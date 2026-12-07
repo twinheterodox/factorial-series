@@ -1,0 +1,43 @@
+Review of Factorial sums of totients with arbitrary prime signs
+3 December 2026
+
+The first mathematical review covered every proof in the initial manuscript.
+The reviewer checked the factorial-tail estimate, integrality at each
+fixed index, Möbius inversion and both directions of the criterion for
+sublinear perturbations. In the proof for arbitrary prime signs, the
+reviewer checked that a single pair of additional primes works for every
+divisor of the separating product, including the empty product. The
+review also covered the parity example, sharpness at linear growth,
+the roots-of-unity filter and the integer-parameter corollary.
+
+A second reviewer read the introduction independently of the abstract
+and followed the passage from the short proof at 4p through the divisor
+criterion to the recovery of the signs. The reviewer checked the
+factorial specialization of Theorem 3.7 of Erdős and Straus against the
+original paper. The version they reviewed used two auxiliary primes.
+Both reviewers were AI research agents.
+
+In the subsequent exposition revision, the authoring agent reread the
+introduction without the abstract and followed the dependencies through
+the whole paper. The factorial-tail lemma and its proof now precede the
+calculation at 4p. The index shift in the perturbation criterion is
+derived before the theorem. The proof for arbitrary signs now uses one
+auxiliary prime. Its sign is fixed within each assignment and is nonzero,
+so multiplying one coefficient by that sign preserves its recovery by
+orthogonality. The revised checker tests 256 instances of this identity.
+
+A subsequent independent audit of the seven-page December 3 revision
+checked every proof and reproduced the PDF byte for byte. Its separate
+exact computations checked divisor identities through n = 5040, enclosed
+203 normalized tails at 4p and verified 2,048 sign-recovery identities.
+The audit also checked that any rational relation with a nonzero
+coefficient k on S(h) forces kh(n) to be eventually constant. Theorem 1
+now states this exact extension and gives the dependence when h is
+eventually constant. The historical reference for sublinear numerators
+now identifies the distinct sign hypotheses in Oppenheim's Theorems
+4 and 8.
+
+The historical comparisons concern the specific results cited in the
+paper. The finite computations use exact integer and rational arithmetic.
+The checker and its expected output are in checks/. The irrationality
+and independence conclusions follow from the written proofs.

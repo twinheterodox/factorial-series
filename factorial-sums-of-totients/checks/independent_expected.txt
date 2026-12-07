@@ -1,0 +1,5 @@
+Euler products and divisor sums agree for 7 integer parameters at all n from 1 to 5040. The parity example agrees throughout.
+Exact six-term enclosures put 203 normalized tails at k=4p in (1/4,1/2).
+Recovered every signed weight through 5040 by inversion. Verified 330 prime-multiple differences and the kernel rearrangement through 90.
+Checked 140 partial sums for a perturbation with limit -3/5 and six single-term numerators at linear weight growth through 5040.
+Verified 2048 character projections for all five-prime restrictions and both signs at the auxiliary prime 13.

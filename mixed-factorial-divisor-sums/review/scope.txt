@@ -1,0 +1,63 @@
+Review of Linear independence of factorial divisor sums
+2 December 2026
+
+Written proof
+
+Two collaborating AI reviewers independently checked the research note.
+They rederived the simultaneous cancellation equations and the change
+in the divisor mean when the progression is refined at one prime. They
+checked that the error after rescaling tends to zero, that the final
+shift survives, and that the divisor average is justified at degree one.
+The degree-zero argument uses the factorial-tail recurrence separately.
+
+One reviewer then compared the typeset proof with the audited note,
+including the polynomial corollary, alternating sums and the
+classification across moduli. A second read the paper starting with the
+introduction, with the abstract covered, and checked the arithmetic of
+the three-tail example. The final text shows how the coefficient 315/4
+arises and which term changes between the two progression means.
+
+A separate audit on 2 December examined the full manuscript with the
+revised abstract citing Tokengrinder's polynomial question. The auditor
+found no mathematical gap in the two independence theorems or their
+corollaries. The review checked the tail error after multiplication by N,
+simultaneous cancellation, isolation of a final shift, and the progression
+mean at K=1. The exposition review identified the change of scale in the
+three-tail example and the K=2 shift formulas as steps to show explicitly.
+
+The final audit of the eight-page revision on 2 December found the
+proof and both corollaries sound. The auditor independently checked
+the rescaled coefficients (3, −10, 7), the positive difference of means
+of that combination for each parity and the recovery of both coordinates
+in the K=2 grid.
+All five programs passed and a clean build reproduced the audited PDF
+byte for byte. The subsequent page 2 copyedit makes explicit that the
+degree-zero sums in the Erdős–Straus comparison share a fixed modulus.
+
+Historical comparisons
+
+The 2011 comparison was checked against the authors' institutional
+abstract, Pratt's account of Theorem 2, and the signed zbMATH review.
+The full Deajim–Siksek article was unavailable to the reviewers.
+The separate audit checked the conditional statement at r=50 against
+the authors' abstract and Pratt's account. Its scope excluded redoing
+the 2011 finite calculation.
+For the early degree-one and degree-two solutions, the attribution
+comes from Erdős's 1957 article, page 213, footnote 2. The original
+Monthly solution texts were unavailable. The 1974 specialization was
+checked directly against Theorem 3.7 of Erdős and Straus. The later
+comparisons use the public 2026 written proof and polynomial question,
+Yu's Theorem 1, and the fixed-degree residue-class paper's Theorem 1.
+
+Reproduction
+
+Run make check from the project root. The five programs use exact
+integer and rational arithmetic. They cover the three-tail example,
+the rank-54 cancellation matrix, and progression means including
+noncoprime residues and composite dilations. The independent audit
+program, checks/independent_checks.py, establishes a lower bound of 54
+on the rational rank by reduction modulo 1,000,003. Two independent
+rational row relations give the matching upper bound. A separate
+calculation using Ramanujan sums reproduces all 1,395 degree-one
+mean comparisons. The proofs for arbitrary degree and modulus are in
+Sections 2–4 of the paper.
