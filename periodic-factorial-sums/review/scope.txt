@@ -1,0 +1,19 @@
+Factorial divisor sums in residue classes
+Review of the 1 December 2026 manuscript
+
+Two collaborating AI reviewers independently examined the written proof
+and its exposition. A separate AI audit checked the proof of Theorem 1
+over its full stated range. It examined the signed tail estimates, alignment of
+the periodic weights, finite differences, and the comparison of means
+on two arithmetic progressions, including convergence at degree one.
+The reviewer found no mathematical gap.
+
+The independent program checks 72,030 cancellations on the 16,807
+vertices of the degree-five grid using a binomial basis. It separately
+checks the reciprocal-factorial expansion, divisibility densities,
+refinement by a prime, and the three starting points in the worked example.
+Its source is checks/independent_checks.py in this repository.
+
+A subsequent exposition review reread the proof and checked the
+attributions to Yu and Tokengrinder in the revised parity example.
+The final five-page edition includes the resulting clarifications.
