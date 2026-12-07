@@ -18,3 +18,7 @@ Writing $\alpha_k=\sum_{n\ge1}\sigma_k(n)/n!$, the paper proves unconditionally 
 For each fixed modulus, the independence persists when every sum is split into its residue classes. The paper also describes all rational relations across different moduli.
 
 Run `make` to build the eight-page paper and `make check` to run the five exact-arithmetic programs. The [build instructions](README.txt) list the dependencies. The [recorded output](checks/expected.txt) and the [audit summary](review/scope.txt) document the finite calculations and the review of the proof.
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
