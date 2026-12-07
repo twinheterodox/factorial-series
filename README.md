@@ -1,4 +1,14 @@
-# Factorial divisor sums in residue classes
+# Factorial series
+
+Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
+
+## Divisor sums and totients
+
+- [Linear independence of factorial divisor sums](mixed-factorial-divisor-sums/output/pdf/mixed-factorial-divisor-sums.pdf) · [Source and checks](mixed-factorial-divisor-sums/)
+- [The factorial sum of σ₂−J₂ is irrational](jordan-divisor-factorial-sums/output/pdf/jordan-divisor-factorial-sums.pdf) · [Source and checks](jordan-divisor-factorial-sums/)
+- [Factorial sums of totients with arbitrary prime signs](factorial-sums-of-totients/output/pdf/factorial-sums-of-totients.pdf) · [Source and checks](factorial-sums-of-totients/)
+
+## Factorial divisor sums in residue classes
 
 **twinheterodox**<br>
 Prepared with Codex
@@ -20,12 +30,12 @@ Run `make` to build the five-page paper with pdfLaTeX. Run `make check` with Pyt
 ### Divisor sums in residue classes
 
 - [Factorial divisor sums in residue classes](output/pdf/periodic-factorial-sums.pdf)
-- [Linear independence of factorial divisor sums](https://github.com/twinheterodox/mixed-factorial-divisor-sums)
+- [Linear independence of factorial divisor sums](https://github.com/twinheterodox/factorial-series/tree/main/mixed-factorial-divisor-sums)
 
 ### Totients and primitive tuples
 
-- [Factorial sums of totients with arbitrary prime signs](https://github.com/twinheterodox/factorial-sums-of-totients)
-- [The factorial sum of σ₂−J₂ is irrational](https://github.com/twinheterodox/jordan-divisor-factorial-sums)
+- [Factorial sums of totients with arbitrary prime signs](https://github.com/twinheterodox/factorial-series/tree/main/factorial-sums-of-totients)
+- [The factorial sum of σ₂−J₂ is irrational](https://github.com/twinheterodox/factorial-series/tree/main/jordan-divisor-factorial-sums)
 
 ## License
 
