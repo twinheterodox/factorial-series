@@ -14,3 +14,19 @@ For every fixed integer $k\ge0$ and modulus $m\ge1$, the $m$ residue-class sums 
 Run `make` to build the five-page paper with pdfLaTeX. Run `make check` with Python 3.8 or later to reproduce both sets of exact arithmetic checks. They use only the standard library.
 
 [Reproduction details](README.txt) · [Verification programs](checks/) · [Independent audit scope](review/scope.txt)
+
+## Papers on factorial series
+
+### Divisor sums in residue classes
+
+- [Factorial divisor sums in residue classes](output/pdf/periodic-factorial-sums.pdf)
+- [Linear independence of factorial divisor sums](https://github.com/twinheterodox/mixed-factorial-divisor-sums)
+
+### Totients and primitive tuples
+
+- [Factorial sums of totients with arbitrary prime signs](https://github.com/twinheterodox/factorial-sums-of-totients)
+- [The factorial sum of σ₂−J₂ is irrational](https://github.com/twinheterodox/jordan-divisor-factorial-sums)
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
