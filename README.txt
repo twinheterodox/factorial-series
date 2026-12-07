@@ -56,3 +56,10 @@ Bell factors through degree nine and the finite progression means.
 
 review/scope.txt records the mathematical and exposition reviews.
 paper/build-record.json records the build and verification environment.
+
+License
+
+Project-owned material in this repository, including the corresponding files
+in earlier public versions and downloads, is available under the Apache
+License, Version 2.0. The full text is in LICENSE. Third-party material
+retains its own terms. Existing license grants continue to apply.
