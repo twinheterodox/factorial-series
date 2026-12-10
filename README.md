@@ -7,8 +7,8 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 ## Divisor sums and totients
 
 - [Linear independence of factorial divisor sums](mixed-factorial-divisor-sums/output/pdf/mixed-factorial-divisor-sums.pdf) · [Source and checks](mixed-factorial-divisor-sums/)
-- [The factorial sum of σ₂−J₂ is irrational](jordan-divisor-factorial-sums/output/pdf/jordan-divisor-factorial-sums.pdf) · [Source and checks](jordan-divisor-factorial-sums/)
-- [Factorial sums of totients with arbitrary prime signs](factorial-sums-of-totients/output/pdf/factorial-sums-of-totients.pdf) · [Source and checks](factorial-sums-of-totients/)
+- [The factorial sum of σ₂−J₂ is irrational](jordan-divisor-factorial-sums/output/pdf/jordan-divisor-factorial-sums.pdf) · [Source and checks](jordan-divisor-factorial-sums/README.md)
+- [Factorial sums of totients with arbitrary prime signs](factorial-sums-of-totients/output/pdf/factorial-sums-of-totients.pdf) · [Source and checks](factorial-sums-of-totients/README.md)
 
 ## Divisor sums in residue classes
 
