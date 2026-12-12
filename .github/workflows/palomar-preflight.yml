@@ -1,0 +1,22 @@
+name: Palomar preflight for periodic factorial sums
+
+on:
+  push:
+    branches: [palomar-preflight-pfact-fdf1de3]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/factorial-series
+      commit: fdf1de3f3efaa0e1f27ffa255d1c9334f6af089e
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: pfactfdf1de3
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"periodic-factorial-sums/lean","comparator_config_path":"periodic-factorial-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
