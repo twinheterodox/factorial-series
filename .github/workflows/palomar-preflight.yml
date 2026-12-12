@@ -1,0 +1,22 @@
+name: Palomar preflight for mixed factorial divisor sums
+
+on:
+  push:
+    branches: [palomar-preflight-mfact-2fdf1f1]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/factorial-series
+      commit: 2fdf1f10bd9d48fb701202bdab2e2a98a6506f26
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: mfact2fdf1f1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"mixed-factorial-divisor-sums/lean","comparator_config_path":"mixed-factorial-divisor-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
