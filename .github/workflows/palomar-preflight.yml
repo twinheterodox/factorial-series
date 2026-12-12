@@ -1,0 +1,22 @@
+name: Palomar preflight for factorial sums of totients
+
+on:
+  push:
+    branches: [palomar-preflight-ptotf-4330205]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/factorial-series
+      commit: 4330205ab4d3ee67249cc52614fcb265a4ff3bcf
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: ptotf4330205
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"factorial-sums-of-totients/lean","comparator_config_path":"factorial-sums-of-totients/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
