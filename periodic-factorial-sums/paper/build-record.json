@@ -9,5 +9,5 @@
   "build": "Two pdfLaTeX passes via make. A clean build reproduced the reader PDF byte for byte.",
   "verification": "make check runs both standard-library verification programs. Each reproduced the 72,030 degree-five cancellations.",
   "python_tested": "3.14.4",
-  "lean": "https://github.com/twinheterodox/factorial-series/blob/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean/README.md"
+  "lean": "https://github.com/twinheterodox/factorial-series/blob/83446a4b5ad0be063d0b8ab43aea664a5bf3f716/periodic-factorial-sums/lean/README.md"
 }

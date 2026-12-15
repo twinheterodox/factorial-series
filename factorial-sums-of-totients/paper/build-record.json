@@ -9,5 +9,5 @@
   "build": "A two-pass pdfLaTeX build with make in a clean directory reproduced the reader PDF byte for byte.",
   "verification": "The original checks and independent audit reproduced both recorded outputs. The revised PDF built identically twice and contains the pinned proof link. The original audit scope is recorded in review/scope.txt.",
   "python_tested": "3.14.4",
-  "lean": "https://github.com/twinheterodox/factorial-series/blob/4330205ab4d3ee67249cc52614fcb265a4ff3bcf/factorial-sums-of-totients/lean/README.md"
+  "lean": "https://github.com/twinheterodox/factorial-series/blob/83446a4b5ad0be063d0b8ab43aea664a5bf3f716/factorial-sums-of-totients/lean/README.md"
 }

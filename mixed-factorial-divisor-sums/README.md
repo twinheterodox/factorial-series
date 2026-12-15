@@ -21,7 +21,7 @@ Run `make` to build the eight-page paper and `make check` to run the five exact-
 
 ## Lean formalization
 
-[Hexagon 2612.00272v1](https://hexagonmath.org/2612.00272v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/2fdf1f10bd9d48fb701202bdab2e2a98a6506f26/mixed-factorial-divisor-sums/lean/README.md)
+[Hexagon 2612.00272v1](https://hexagonmath.org/2612.00272v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/83446a4b5ad0be063d0b8ab43aea664a5bf3f716/mixed-factorial-divisor-sums/lean/README.md)
 
 Lean proves Theorems 1 and 3 and Corollaries 2 and 6, including the exact criterion for relations between moduli. The proof guide describes how a single combination of factorial tails works in all degrees.
 

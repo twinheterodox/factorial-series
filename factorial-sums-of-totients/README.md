@@ -38,7 +38,7 @@ the reviews is in [`review/scope.txt`](review/scope.txt).
 
 ## Lean formalization
 
-[Hexagon 2612.00353v1](https://hexagonmath.org/2612.00353v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/4330205ab4d3ee67249cc52614fcb265a4ff3bcf/factorial-sums-of-totients/lean/README.md)
+[Hexagon 2612.00353v1](https://hexagonmath.org/2612.00353v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/83446a4b5ad0be063d0b8ab43aea664a5bf3f716/factorial-sums-of-totients/lean/README.md)
 
 Lean proves Theorems 1 and 3 and Corollary 4. It also verifies the example at the growth threshold, where infinitely many nonzero weights give the rational sum $1/M!$.
 

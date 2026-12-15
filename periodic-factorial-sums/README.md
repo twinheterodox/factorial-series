@@ -11,7 +11,7 @@ For every fixed integer $k\ge0$ and modulus $m\ge1$, the $m$ residue-class sums 
 
 ## Lean formalization
 
-[Hexagon 2612.00147v1](https://hexagonmath.org/2612.00147v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/b9b94e050643300a173731ab2fcd49fa937ea879/periodic-factorial-sums/lean/README.md)
+[Hexagon 2612.00147v1](https://hexagonmath.org/2612.00147v1) · [Proof guide and statements](https://github.com/twinheterodox/factorial-series/blob/83446a4b5ad0be063d0b8ab43aea664a5bf3f716/periodic-factorial-sums/lean/README.md)
 
 Lean proves both formulations of Theorem 1 for every degree and every positive period, including the irrationality of $E-2O$. The proof guide explains how the starting points of the factorial tails are chosen to align the weights.
 
