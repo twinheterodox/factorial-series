@@ -5,6 +5,8 @@ project:
     degree bound, the factorial sums of all divisor functions σₖ and positive-degree Jordan
     totients Jₖ are rationally independent together with 1 and e. The result holds for individual
     residue classes when e is replaced by the corresponding constant-function sums.
+    The positive-degree Jordan factorial sums, each divided by the corresponding total factorial
+    weight, are jointly linearly independent over the rationals together with 1.
   authors:
   - twinheterodox
   license: Apache-2.0
