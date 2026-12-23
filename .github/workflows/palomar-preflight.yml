@@ -1,0 +1,22 @@
+name: Palomar preflight for jordan-divisor-factorial-sums
+
+on:
+  push:
+    branches: [palomar-preflight-chain-8c1eadb]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/factorial-series
+      commit: 8c1eadb0394c222f22e1230a198d4fca32238f0c
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain8c1eadb
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"jordan-divisor-factorial-sums/lean","comparator_config_path":"jordan-divisor-factorial-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
