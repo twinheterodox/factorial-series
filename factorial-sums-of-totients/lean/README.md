@@ -9,6 +9,8 @@ f_\varepsilon(n)=n\prod_{p\mid n}\left(1+\frac{\varepsilon_p}{p}\right),
 \qquad S(f)=\sum_{n\ge 1}\frac{f(n)}{n!}.
 $$
 
+Write $\sigma(n)=\sum_{d\mid n}d$ for the sum of the positive divisors of $n$. For example, $\sigma(6)=1+2+3+6=12$.
+
 Theorem 1 says that $1,e,S(\sigma)$ and all the numbers $S(f_\varepsilon)$ are linearly independent over the rationals. For an integer sequence $h(n)=o(n)$, adding $S(h)$ preserves independence exactly when $h$ is not eventually constant.
 
 ## What Lean proves

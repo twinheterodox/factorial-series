@@ -5,9 +5,10 @@ Prepared with Codex
 
 Choose either sign independently at each prime in the product
 f(n) = n ∏_{p|n} (1 ± 1/p). All the resulting factorial sums, together
-with 1, e, and the factorial sum of σ, are linearly independent over
-the rationals. Taking the minus sign at every prime gives Euler's φ,
-and taking the plus sign at every prime gives Dedekind's ψ.
+with 1, e, and the factorial sum of the sum-of-divisors function σ(n),
+are linearly independent over the rationals. Taking the minus sign at
+every prime gives Euler's φ. Taking the plus sign at every prime gives
+Dedekind's ψ.
 For an integer sequence h(n) = o(n), adjoining its factorial sum
 preserves independence exactly when h is not eventually constant.
 One example is h(n) = ⌊√n⌋.

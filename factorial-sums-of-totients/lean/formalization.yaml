@@ -1,10 +1,10 @@
 version: v0.4
 project:
   name: Factorial sums of totients with arbitrary prime signs
-  description: The factorial sums for arbitrary prime signs are linearly independent together
-    with 1, e and the factorial sum of the divisor function. Sublinear integer perturbations
-    have an exact rationality criterion. The formalization also proves the integer-parameter
-    extension and the sharp growth threshold.
+  description: The factorial sums for arbitrary prime signs, together with 1, e and the
+    factorial sum of the sum-of-divisors function σ(n), are linearly independent over the
+    rationals. Sublinear integer perturbations have an exact rationality criterion. The
+    formalization also proves the integer-parameter extension and the sharp growth threshold.
   authors:
   - twinheterodox
   license: Apache-2.0
